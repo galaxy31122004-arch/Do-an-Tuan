@@ -266,3 +266,12 @@
 - Skill `esp32-wifi-provisioning` (`templates/arduino/wifi_nvs.cpp`, SKILL.md): quét tối đa 3 lần; không thấy mạng nào thì vẫn thử mạng kết nối được lần trước; khi đang mở portal và không ai vào, thử lại mỗi 30 s (trước 5 phút).
 - `firmware/v0.4.3/` (chép từ v0.4.2, thay `wifi_nvs.cpp` bằng template mới; AT89S52 không đổi). check_artifacts PASS. Nạp ESP32 COM16 OK: 18:12:26 kết nối DNT, telemetry HTTP 200 khoảng mỗi 3–4 s, UART errors=0.
 - Chưa kiểm tra: trường hợp lần quét đầu bỏ sót mạng (chưa tái hiện được).
+
+## 2026-12-02 18:20 — Commit firmware v0.3.0–v0.4.3
+- Người dùng xác nhận OLED đã có giờ và yêu cầu commit.
+- Commit `32e2499` trên nhánh `docs/lap-mach-that` (88 file): firmware v0.3.0–v0.4.3, dashboard, tests, AGENTS.md, README, work log. Đã kiểm tra không có `secrets.h`, `wifi_secrets.h`, `.pio`, `build/` trong commit. Chưa push.
+- Thay đổi skill `esp32-wifi-provisioning` nằm ngoài repo này, không có trong commit.
+
+## 2026-12-02 18:22 — Push nhánh docs/lap-mach-that
+- Người dùng yêu cầu push. Push `docs/lap-mach-that` (769f06e, 32e2499 và commit ghi log này) lên origin, đặt upstream.
+- Ảnh `documents/sources/burn-e/burn-e-cam-j3.jpg` (thấy chân người dùng, một góc nhà) vẫn trong lịch sử nhánh; đã nhắc trước, người dùng vẫn chọn push.
