@@ -60,7 +60,9 @@ def main():
         data_key=key(telemetry,title,color)
         # Continuous smoothed line (user preference); an offline interval is bridged by a straight segment.
         data_key['settings']={'type':'line','yAxisId':'default','showInLegend':True,'lineSettings':{'showLine':True,'step':False,'smooth':True,'lineWidth':2,'showPoints':False,'showPointLabel':False}}
-        cfg.update(datasources=datasource([data_key]),useDashboardTimewindow=True,displayTimewindow=True,enableDataExport=True,units=unit)
+        # Own timewindow: 30 s averages damp the DHT11 0.1-step jitter; the table keeps raw values.
+        cfg.update(datasources=datasource([data_key]),useDashboardTimewindow=False,displayTimewindow=True,enableDataExport=True,units=unit,
+                   timewindow=dict(displayValue='',selectedTab=0,realtime=dict(realtimeType=0,interval=30000,timewindowMs=900000),aggregation=dict(type='AVG',limit=2000)))
     cfg=json.loads(table['descriptor']['defaultConfig'])
     cfg.update(datasources=datasource([key('temperature','Temperature'),key('humidity','Humidity'),key('sensor_ok','Sensor valid'),key('time_ok','Time valid'),key('demo','Simulated data')]),useDashboardTimewindow=True,enableDataExport=True)
     add(dict(typeFullFqn='system.'+table['fqn'],type='timeseries',config=cfg),'Measurement history / CSV export',0,11,14,8)

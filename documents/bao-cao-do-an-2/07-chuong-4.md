@@ -1,6 +1,6 @@
 # CHƯƠNG 4. THI CÔNG, KIỂM THỬ VÀ ĐÁNH GIÁ
 
-Tại thời điểm hoàn thành báo cáo, mạch thật chưa được chế tạo. Chương này trình bày quy trình thi công, nạp chương trình và kế hoạch kiểm thử. Kết quả đo trên mạch thật sẽ được bổ sung sau khi chế tạo.
+Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai ngày 01–02/12/2026. Chương này trình bày quy trình thi công, nạp chương trình, kế hoạch kiểm thử và các kết quả đã có trên mạch thật. Những hạng mục chưa thực hiện được ghi rõ ở mục 4.4.
 
 ## 4.1. Quy trình thi công
 
@@ -18,7 +18,9 @@ Tại thời điểm hoàn thành báo cáo, mạch thật chưa được chế 
 
 - **AT89S52:**
   - Biên dịch `main.c` bằng SDCC để tạo tệp HEX.
-  - Nạp và kiểm tra lại (verify) bằng mạch nạp Burn-E. Cách nạp chính là đặt chip vào đế của mạch nạp; cổng ISP J3 trên bo dùng cho trường hợp nạp tại chỗ.
+  - Nạp và kiểm tra lại (verify) bằng mạch nạp Burn-E qua cổng ISP J3 trên bo (Hình 4.1). Khi nạp chỉ cấp nguồn từ Burn-E, rút cáp USB của ESP32-C3 và không cấp 12 V.
+
+*Hình 4.1. Đầu nạp Burn-E (thứ tự chân MCLR, VDD, GND, PGD, PGC, AUX) dùng nạp AT89S52 qua cổng ISP J3.*
 - **ESP32-C3:**
   - Điền địa chỉ máy chủ, token thiết bị và chứng chỉ CA vào `secrets.h`; sinh danh sách mạng Wi-Fi vào `wifi_secrets.h`.
   - Biên dịch và nạp qua cổng USB-C bằng PlatformIO, khi bo **chưa** cấp nguồn 12 V.
@@ -41,9 +43,9 @@ Tại thời điểm hoàn thành báo cáo, mạch thật chưa được chế 
 | 7 | DHT11 | So số đo với nhiệt ẩm kế tham chiếu ở nhiều thời điểm | Sai lệch trong sai số công bố của DHT11 |
 | 8 | Lỗi cảm biến | Rút DHT11 | OLED báo SENSOR ERROR; relay tắt; cloud nhận `sensor_ok = false` |
 | 9 | Nút đổi trang | Nhấn SW1 nhiều lần | Chuyển trang đúng, không nhảy hai lần |
-| 10 | UART | Theo dõi Serial ESP32 hoặc dùng logic analyzer | Khung M khoảng 2 s/lần; không có lỗi CRC |
+| 10 | UART | Theo dõi Serial ESP32 hoặc dùng logic analyzer | Khung M khoảng 3 s/lần; không có lỗi CRC |
 | 11 | NTP và giờ | Bật Wi-Fi | OLED hiện ngày giờ UTC+7 đúng |
-| 12 | Gửi cloud | Theo dõi dashboard | Có bản ghi mới khoảng 10 s/lần; HTTP 2xx |
+| 12 | Gửi cloud | Theo dõi dashboard | Có bản ghi mới khoảng 3 s/lần; HTTP 2xx |
 | 13 | Mất mạng | Tắt router rồi bật lại | OLED báo OFFLINE; vẫn đo và hiển thị; tự kết nối lại |
 | 14 | Relay | Làm nóng cảm biến lên trên 32 °C rồi để nguội dưới 30 °C | Relay bật ở ≥ 32 °C, nhả ở ≤ 30 °C; tải qua NO đóng/cắt đúng |
 | 15 | Cảnh báo | Đặt ngưỡng thấp hơn giá trị hiện tại trên dashboard | Cảnh báo được tạo, rồi tự xóa khi trở lại trong ngưỡng |
@@ -51,12 +53,25 @@ Tại thời điểm hoàn thành báo cáo, mạch thật chưa được chế 
 
 ## 4.4. Kết quả
 
-Kết quả kiểm thử phần mềm (Chương 3, mục 3.6) đã đạt. Kết quả kiểm thử trên mạch thật theo Bảng 4.1 sẽ được cập nhật sau khi chế tạo, bao gồm:
+Kết quả kiểm thử phần mềm (Chương 3, mục 3.6) đã đạt. Hình 4.2 là mạch sau khi lắp đủ linh kiện và module, cấp nguồn qua cổng USB của ESP32-C3.
 
-- ảnh mạch thật;
-- số đo điện áp;
-- bảng so sánh số đo DHT11 với thiết bị tham chiếu;
-- ảnh chụp dashboard với dữ liệu thật.
+*Hình 4.2. Mạch thực tế sau khi lắp ráp.*
+
+Kết quả trên mạch thật theo Bảng 4.1:
+
+- **OLED (mục 6), NTP và giờ (mục 11):** màn hình hiện trang 0 đúng bố cục, gồm nhiệt độ, độ ẩm, trạng thái relay và ngày giờ UTC+7 (Hình 4.3).
+- **Lỗi cảm biến (mục 8):** khi DHT11 chưa nối đúng, OLED báo `SENSOR ERROR` và `CHECK DHT11`, relay ở trạng thái tắt (Hình 4.4).
+- **UART (mục 10):** ESP32-C3 nhận khung M khoảng 3 giây một lần, bộ đếm lỗi CRC bằng 0 trong các lần theo dõi.
+- **Gửi cloud (mục 12):** mỗi khung mới được gửi lên ThingsBoard Cloud qua HTTPS, máy chủ trả về HTTP 200; dashboard hiển thị dữ liệu thật (Hình 3.3).
+- **Điều khiển relay từ web:** lệnh bật/tắt từ dashboard tới được ESP32-C3 và AT89S52; dữ liệu gửi lên phản ánh đúng chế độ điều khiển.
+
+*Hình 4.3. OLED hiển thị nhiệt độ, độ ẩm, trạng thái relay và giờ sau khi đồng bộ NTP.*
+
+*Hình 4.4. OLED báo lỗi cảm biến khi DHT11 chưa nối đúng.*
+
+Các hạng mục chưa thực hiện: đo điện áp và nhiệt độ LM7805 khi cấp 12 V (mục 1–4); so sánh DHT11 với nhiệt ẩm kế tham chiếu (mục 7); relay đóng cắt tải thật (mục 14), vì bo đang lắp relay loại cuộn 5 V (SRD-05VDC) trong khi thiết kế cấp cuộn từ +12 V, cần thay bằng SRD-12VDC trước khi cấp nguồn 12 V; luật cảnh báo trên ThingsBoard Cloud (mục 15) và chạy liên tục dài giờ.
+
+Trong quá trình chạy thử đã phát hiện và sửa một số lỗi firmware: một số đo bất thường (0,9 °C) được lọc ở ESP32-C3; vòng lặp AT89S52 chậm do tính ngày giờ ở mỗi vòng; OLED vẽ chậm do hàm trễ trong từng bit I²C; ESP32-C3 chờ quá lâu khi lần quét Wi-Fi đầu tiên không thấy mạng. Phiên bản firmware dùng khi viết báo cáo là v0.4.4.
 
 ## 4.5. Đánh giá
 
@@ -73,5 +88,5 @@ Kết quả kiểm thử phần mềm (Chương 3, mục 3.6) đã đạt. Kết
 - DHT11 có độ chính xác và dải đo hạn chế.
 - Bản ghi trong thời gian mất mạng không được lưu bù.
 - LM7805 tỏa nhiệt đáng kể khi cấp nguồn 12 V.
-- Ngưỡng relay cố định trong firmware, chưa chỉnh được từ dashboard.
-- Chưa có số liệu đo trên mạch thật.
+- Ngưỡng tự động của relay cố định trong firmware; dashboard chỉ bật/tắt relay trực tiếp, chưa đổi được ngưỡng.
+- Chưa có số liệu đo điện áp, nhiệt độ LM7805 và độ chính xác DHT11 trên mạch thật; relay chưa đóng cắt tải thật.

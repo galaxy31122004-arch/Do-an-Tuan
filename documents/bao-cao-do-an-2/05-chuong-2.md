@@ -48,6 +48,8 @@ Các khối chính:
 - **Phía relay:** cuộn relay, phototransistor của PC817 và transistor Q1 lấy nguồn trực tiếp từ +12V. Như vậy dòng cuộn relay không đi qua LM7805 và không gây sụt áp trên đường 5 V.
 - **Điểm đo kiểm:** ba điểm đo TP1, TP2, TP3 tương ứng +5V, +3V3 và GND.
 
+*Hình 2.2. Sơ đồ nguyên lý khối nguồn 12 V → 5 V.*
+
 ### 2.3.2. Tính toán tỏa nhiệt LM7805
 
 Dòng tiêu thụ trên đường 5 V ước tính khoảng 180 mA khi hoạt động bình thường, gồm ESP32-C3 khi có Wi-Fi, AT89S52 và OLED. Dòng có thể lên khoảng 450 mA trong các xung phát Wi-Fi. Đây là giá trị ước tính, chưa đo trên mạch thật.
@@ -67,7 +69,7 @@ Vì vậy LM7805 được đặt nằm ngang, vít tab xuống mạch in. Tab c�
   - Khi cấp nguồn, C2 nạp điện qua R1 nên giữ RST ở mức cao trong khoảng thời gian cỡ R1·C2 ≈ 100 ms rồi giảm dần về mức thấp. Như vậy chip được reset tự động khi bật nguồn.
   - Nút SW2 nối RST lên +5V để reset bằng tay.
 - **Chế độ chạy:** chân EA (chân 31) nối +5V để chạy chương trình trong Flash nội. PSEN (chân 29) và ALE (chân 30) để hở.
-- **Cổng nạp ISP J3:** gồm 6 chân RST, VCC, GND, MISO (P1.6), SCK (P1.7) và MOSI (P1.5), dùng cho mạch nạp Burn-E. Cách nạp chính là tháo chip ra để nạp ngoài mạch, nên AT89S52 được lắp trên đế DIP-40 (SK1).
+- **Cổng nạp ISP J3:** gồm 6 chân RST, VCC, GND, MISO (P1.6), SCK (P1.7) và MOSI (P1.5), dùng cho mạch nạp Burn-E; khi chạy thử, chương trình được nạp trực tiếp qua cổng này. AT89S52 vẫn lắp trên đế DIP-40 (SK1) để thay chip dễ dàng.
 
 **Bảng 2.1. Phân bổ chân AT89S52**
 
@@ -86,6 +88,10 @@ Vì vậy LM7805 được đặt nằm ngang, vít tab xuống mạch in. Tab c�
 | 31 | EA | Chạy Flash nội | +5V |
 | 20, 40 | GND, VCC | Nguồn | GND, +5V |
 
+*Hình 2.3. Sơ đồ nguyên lý khối vi điều khiển AT89S52 (thạch anh, reset, tụ lọc).*
+
+*Hình 2.4. Cổng nạp ISP J3 cho mạch nạp Burn-E.*
+
 ## 2.5. Khối cảm biến và nút nhấn
 
 - **DHT11 (U5, loại 4 chân):**
@@ -94,12 +100,18 @@ Vì vậy LM7805 được đặt nằm ngang, vít tab xuống mạch in. Tab c�
   - Cảm biến nên đặt xa LM7805 và ESP32 để không bị nhiệt của hai linh kiện này làm sai số đo.
 - **Nút đổi trang SW1:** nối P3.3 xuống GND. R3 10 kΩ kéo chân lên +5V, nên khi nhấn nút chân đọc mức thấp. Chống dội phím được xử lý trong phần mềm.
 
+*Hình 2.5. Sơ đồ nguyên lý khối cảm biến DHT11.*
+
+*Hình 2.6. Sơ đồ nguyên lý nút chuyển trang.*
+
 ## 2.6. Khối hiển thị OLED
 
 - Module OLED 0,96 inch cắm vào đế J4 (1×4 chân, bước 2,54 mm), thứ tự chân GND, VCC, SCL, SDA.
 - Module cấp nguồn **3,3 V**. Hai đường SCL, SDA đi qua kênh A7 và A8 của TXS0108E để nối với P0.4 (chân 35) và P0.3 (chân 36) của AT89S52.
 - Địa chỉ I²C mặc định là 0x3C. Nếu module dùng 0x3D thì đổi hằng `OLED_ADDR` trong firmware.
 - Footprint của J4 có vẽ đường viền thật của module, khoảng 27,3 × 27,8 mm, kèm 4 lỗ M2 để bắt cọc đỡ. Nhờ vậy khi bố trí mạch in thấy được phần diện tích module chiếm.
+
+*Hình 2.7. Sơ đồ nguyên lý khối màn hình OLED (I²C, 3,3 V).*
 
 ## 2.7. Khối chuyển mức logic TXS0108E và ESP32-C3
 
@@ -127,6 +139,8 @@ TXS0108E dùng dạng module cắm vào hai hàng đế 1×10 chân.
 Các kênh và chân được chọn theo vị trí linh kiện trên mạch in. Kênh B1, B2 nằm ngay phía trên chân 11, 10 (P3.1, P3.0) của AT89S52; GPIO3, GPIO4 của ESP32 được gán sao cho hai đường từ A1, A2 lên ESP32 không bắt chéo. I²C được đưa sang P0.3, P0.4 (chân 36, 35) vì hai chân này nằm ngay dưới kênh B8, B7. Kênh A7, A8 gần đế OLED. Cách chọn này giúp đường mạch ngắn và ít bắt chéo. UART không chuyển sang P0 được vì bộ UART phần cứng của AT89S52 chỉ ra ở P3.0, P3.1.
 
 **ESP32-C3 SuperMini (U2)** cắm trên hai hàng đế 1×8 chân, lấy nguồn từ +5V qua chân 5V. Không cắm cáp USB vào ESP32 khi mạch đang cấp nguồn 12 V, để tránh cấp ngược nguồn giữa USB và LM7805.
+
+*Hình 2.8. Sơ đồ nguyên lý khối chuyển mức TXS0108E và ESP32-C3.*
 
 ## 2.8. Khối relay cách ly quang
 
@@ -156,6 +170,8 @@ Phía LED của PC817 dùng nguồn 5 V, phía relay dùng nguồn 12 V, nhưng 
 
 Tiếp điểm relay chỉ đóng cắt nguồn ngoài của tải và không nối điện với mạch. Cách đấu: (+) nguồn ngoài → J6 chân 1 (COM); J6 chân 2 (NO) → tải → (−) nguồn ngoài. Tải có điện khi relay bật, tức khi nhiệt độ ≥ 32 °C (ví dụ chạy quạt làm mát), và mất điện khi nhiệt độ giảm về ≤ 30 °C hoặc khi cảm biến lỗi. Mạch chỉ dùng cho tải điện áp thấp, không đưa điện lưới lên PCB.
 
+*Hình 2.9. Sơ đồ nguyên lý khối điều khiển relay cách ly quang PC817.*
+
 ## 2.9. Sơ đồ nguyên lý trên KiCad
 
 Sơ đồ nguyên lý được vẽ trên KiCad 10 (dự án `env-monitor`).
@@ -170,7 +186,9 @@ Sơ đồ nguyên lý được vẽ trên KiCad 10 (dự án `env-monitor`).
   - C14, C16: tụ đầu vào và đầu ra LM7805.
 - **Kiểm tra luật điện (ERC):** chạy bằng kicad-cli, kết quả 0 lỗi. Các chân không dùng đều được đánh dấu không kết nối.
 
-*Hình 2.2. Sơ đồ nguyên lý toàn mạch (xuất từ KiCad, chèn khi dựng bản Word; bản đầy đủ ở Phụ lục).*
+Các khối trên được trình bày riêng ở Hình 2.2 đến Hình 2.9 trong từng mục. Hình 2.10 là toàn bộ bản vẽ; bản khổ lớn hơn ở Phụ lục B.
+
+*Hình 2.10. Sơ đồ nguyên lý toàn mạch (xuất từ KiCad; bản khổ lớn ở Phụ lục B).*
 
 ## 2.10. Thiết kế mạch in
 
@@ -202,9 +220,13 @@ Sơ đồ nguyên lý được vẽ trên KiCad 10 (dự án `env-monitor`).
 - **Khoảng cách giữa các dây:** dây tín hiệu rộng 0,5 mm và khoảng cách tối thiểu giữa các đối tượng đồng là 0,5 mm, giúp dễ in và hàn hơn.
 - **Tệp đặt in:** đã xuất gói Gerber và tệp khoan phiên bản 1.0.1; cần xem lại trên trang xem trước của nhà in trước khi đặt.
 
-*Hình 2.3. Mạch in, mặt trên.*
+*Hình 2.11. Mạch in, mặt trên.*
 
-*Hình 2.4. Mạch in nhìn nghiêng, có mô hình 3D của các module và linh kiện.*
+*Hình 2.12. Mạch in nhìn nghiêng, có mô hình 3D của các module và linh kiện.*
+
+Hình 2.13 là mạch in thực tế nhận từ nhà in, trước khi hàn linh kiện. Vị trí linh kiện, chữ in và lỗ bắt vít trùng với bản thiết kế ở Hình 2.11.
+
+*Hình 2.13. Mạch in thực tế, mặt trên, chưa hàn linh kiện.*
 
 ## 2.11. Bảng vật tư và dự toán chi phí
 

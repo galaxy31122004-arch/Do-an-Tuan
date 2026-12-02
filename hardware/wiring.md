@@ -1,6 +1,6 @@
 # Sơ đồ nối dây — bản lắp mạch thật
 
-Đối chiếu với `firmware/v0.2.0/at89s52/board.h` và `firmware/v0.2.0/esp32/include/settings.h`. Số chân AT89S52 áp dụng **DIP-40**; board mạng là **ESP32-C3 SuperMini, hai hàng chân 1x8**, tra theo nhãn GPIO trên hàng mua. Sơ đồ nguyên lý và PCB nằm trong `hardware/pcb/` (ERC 0 lỗi, DRC 0 lỗi và 0 cảnh báo; xem mục 8). Mạch thật chưa lắp, các mục kiểm tra ở mục 7 chưa chạy.
+Đối chiếu với `firmware/v0.4.4/at89s52/board.h` và `firmware/v0.4.4/esp32/include/settings.h`. Số chân AT89S52 áp dụng **DIP-40**; board mạng là **ESP32-C3 SuperMini, hai hàng chân 1x8**, tra theo nhãn GPIO trên hàng mua. Sơ đồ nguyên lý và PCB nằm trong `hardware/pcb/` (ERC 0 lỗi, DRC 0 lỗi và 0 cảnh báo; xem mục 8). Mạch thật đã lắp và chạy từ 2026-12-01 (DHT11, AT89S52, OLED, ESP32, UART, Wi-Fi đã hoạt động; xem `documents/work-log.md`). Relay chưa thử đóng cắt và nguồn 12 V chưa cấp: board đang lắp relay **SRD-05VDC**, khác thiết kế (SRD-12VDC trên +12V), phải thay trước khi cấp 12 V.
 
 ## 1. Nguồn và khối AT89S52
 
@@ -88,7 +88,7 @@ J3 dùng khi đã chọn đúng AT89S52 và đối chiếu pinout trong Burn-E. 
 
 Đánh dấu chân 1. Nếu dùng ISP, chọn nguồn target theo hướng dẫn Burn-E; không cấp đồng thời nguồn mạch nạp và adapter nếu không được thiết kế cho phép. AT89S52 dùng reset mức cao 5 V khi ISP; không dùng cấu hình VPP của PIC.
 
-## 6b. Relay K1 12 V trên board, điều khiển qua PC817 (firmware v0.2.0)
+## 6b. Relay K1 12 V trên board, điều khiển qua PC817 (firmware v0.2.0 trở lên)
 
 Phía điều khiển (LED của PC817) dùng **+5V** sạch từ LM7805. Phía relay (transistor của PC817, Q1, cuộn K1, D3) lấy **+12V** ngay sau SR360, trước LM7805, nên dòng cuộn relay không đi qua LM7805 và không làm nhiễu rail 5 V. Hai phía **chung GND**, nên đây là tách nguồn chứ không phải cách ly hoàn toàn.
 
@@ -109,7 +109,7 @@ P1.0 **mức thấp** → LED PC817 sáng → Q1 dẫn → relay bật; khi rese
 
 **Nguồn trong điều khiển, nguồn ngoài đóng cắt:** tiếp điểm chỉ đóng cắt nguồn ngoài của tải và không nối điện với mạch. Đấu: (+) nguồn ngoài → J6 chân 1 (COM); J6 chân 2 (NO) → tải → (−) nguồn ngoài.
 
-Tải nối qua **NO**: relay bật thì tải có điện (ví dụ chạy quạt), relay tắt thì tải bị ngắt. Firmware bật relay khi nhiệt độ ≥ 32,0 °C, tắt khi ≤ 30,0 °C, và tắt khi DHT11 lỗi. Ngưỡng đặt trong `firmware/v0.2.0/at89s52/board.h`. Chỉ đóng cắt tải điện áp thấp; không đưa điện lưới lên PCB.
+Tải nối qua **NO**: relay bật thì tải có điện (ví dụ chạy quạt), relay tắt thì tải bị ngắt. Firmware bật relay khi nhiệt độ ≥ 32,0 °C, tắt khi ≤ 30,0 °C, và tắt khi DHT11 lỗi. Ngưỡng đặt trong `firmware/v0.4.4/at89s52/board.h`. Từ v0.3.0 có thể bật/tắt từ dashboard (xem `dashboard/README.md`). Chỉ đóng cắt tải điện áp thấp; không đưa điện lưới lên PCB.
 
 ## 7. Trình tự kiểm tra trước khi cắm IC
 

@@ -1,8 +1,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
-#include "../firmware/v0.4.3/common/protocol.h"
-#include "../firmware/v0.4.3/common/clock.h"
+#include "../firmware/v0.4.4/common/protocol.h"
+#include "../firmware/v0.4.4/common/clock.h"
 
 int main(void) {
     assert(frame_crc("123456789")==0xF4); /* CRC-8/SMBUS published check vector. */

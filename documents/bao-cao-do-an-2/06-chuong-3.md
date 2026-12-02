@@ -180,14 +180,17 @@ Dashboard `environment-monitor.json` được sinh bằng script `dashboard/gene
   - cảm biến hợp lệ, đồng bộ thời gian;
   - chế độ mô phỏng;
   - trạng thái relay (quạt).
-- **Biểu đồ lịch sử** nhiệt độ và độ ẩm: chọn được khoảng thời gian; vẽ dạng điểm để thấy rõ các khoảng mất dữ liệu.
+- **Biểu đồ lịch sử** nhiệt độ và độ ẩm: chọn được khoảng thời gian; vẽ dạng đường liền theo thời gian thực, mặc định 15 phút gần nhất.
 - **Bảng lịch sử bản ghi:** xuất được tệp CSV.
 - **Biểu mẫu ngưỡng cảnh báo:** nhập bốn ngưỡng nhiệt độ thấp/cao và độ ẩm thấp/cao, lưu dưới dạng thuộc tính phía máy chủ (server attribute) của thiết bị.
 - **Bảng lịch sử cảnh báo.**
+- **Hai công tắc điều khiển relay:** *Manual control* (chuyển sang điều khiển từ web) và *Relay switch* (bật/tắt). Hai công tắc ghi thuộc tính dùng chung (shared attribute) của thiết bị; ESP32-C3 nhận thay đổi trong khoảng 1–2 giây và gửi lệnh xuống AT89S52.
 
 Luật cảnh báo cấu hình trong hồ sơ thiết bị (device profile). Cảnh báo được tạo khi `sensor_ok = true` và giá trị vượt ngưỡng, và được xóa khi giá trị trở lại trong ngưỡng. Các ngưỡng này chỉ dùng trên nền tảng, không gửi xuống AT89S52.
 
-*Hình 3.3. Giao diện dashboard (chèn ảnh chụp khi chạy với dữ liệu thật).*
+Hình 3.3 là dashboard trên ThingsBoard Cloud khi mạch thật đang gửi dữ liệu.
+
+*Hình 3.3. Giao diện dashboard ThingsBoard Cloud với dữ liệu thật từ mạch (ngày 02/12/2026).*
 
 ## 3.6. Kiểm thử phần mềm
 

@@ -275,3 +275,26 @@
 ## 2026-12-02 18:22 — Push nhánh docs/lap-mach-that
 - Người dùng yêu cầu push. Push `docs/lap-mach-that` (769f06e, 32e2499 và commit ghi log này) lên origin, đặt upstream.
 - Ảnh `documents/sources/burn-e/burn-e-cam-j3.jpg` (thấy chân người dùng, một góc nhà) vẫn trong lịch sử nhánh; đã nhắc trước, người dùng vẫn chọn push.
+
+## 2026-12-02 18:25 — Merge docs/lap-mach-that vào main
+- Người dùng yêu cầu merge. Fast-forward `main` 8ed66b0 → 03ded04 và push lên origin.
+- Chưa làm: tag `v0.4.3`, GitHub Release kèm `.bin`, chép bản giao vào `versions/firmware/` theo AGENTS.md (máy không có `gh`; chờ người dùng xác nhận phát hành).
+
+## 2026-12-02 18:40 — v0.4.4 (OLED lỗi dòng) và cập nhật tài liệu
+- Người dùng gửi ảnh mạch: OLED v0.4.2 hiện đúng tiêu đề và TEMP 29.9 C, nhưng các dòng độ ẩm, relay và giờ chồng lên nhau. Nghi I2C quá nhanh qua TXS0108E (HW-221), cộng với việc chỉ vẽ lại các dòng thay đổi.
+- `firmware/v0.4.4/` (chép từ v0.4.3): `I2C_GAP` (4 NOP, khoảng 4 µs) sau khi đổi SDA và khi SCL ở mức cao; cứ 10 lần đo gửi lại lệnh địa chỉ (0x40, 0xD3 0, 0x20 0x02, 0xA1, 0xC8) và vẽ lại toàn bộ, không tắt màn. Build 7542/8192 byte. check_artifacts PASS; sim S/T PASS, DHT/R lúc PASS lúc FAIL như các bản trước. HEX đã nạp vào bộ đệm Burn-E; chưa nạp chip. ESP32 không đổi.
+- Tài liệu: README.md, docs/firmware.md (phiên bản, gửi ~3 s, bộ lọc, Wi-Fi, relay web, frame R, flags, kinh nghiệm Burn-E, OLED), docs/verification.md (mục mạch thật 2026-12-01/02), dashboard/README.md (14 widget, công tắc relay, đồ thị đường, 15 phút), hardware/wiring.md (mạch đã lắp, relay SRD-05VDC cần thay), AGENTS.md (cấu trúc firmware), firmware/README.md (dòng v0.4.4). Báo cáo Word trong `documents/bao-cao-do-an-2/` không sửa.
+- Ảnh người dùng gửi trong chat (mạch đã lắp, PCB trần) chưa lưu vào `documents/sources/` vì Claude không có file ảnh trên đĩa.
+
+## 2026-12-02 18:55 — Báo cáo: thêm hình thực tế và sơ đồ nguyên lý từng khối
+- Yêu cầu: báo cáo thiếu hình thực tế, dùng ảnh người dùng vừa gửi; hỏi vì sao schematic nằm cuối.
+- Lưu ảnh từ bộ nhớ tạm của phiên vào `documents/sources/lap-mach/` kèm ghi chú: `mach-lap-oled-loi-dong-v0.4.2.png`, `pcb-tran-mat-tren.png`; Claude chụp dashboard ThingsBoard Cloud dữ liệu thật → `dashboard-du-lieu-that-2026-12-02.png` (che tooltip).
+- `figures/`: ảnh thực tế đã cắt/xoay (`thuc-te-*.jpg`, `dashboard-that.png`); 8 hình khối cắt từ `so-do-nguyen-ly.pdf` render 7276 px (`khoi-*.png`).
+- MD: chương 2 thêm Hình 2.2–2.9 (từng khối) trong mục tương ứng, đánh số lại 2.10–2.13 (toàn mạch, PCB, PCB thật), sửa câu cổng ISP; chương 3 Hình 3.3 dashboard thật, biểu đồ dạng đường, công tắc relay; chương 4 đổi mở đầu (mạch đã chế tạo), Hình 4.1–4.4, mục 4.4 kết quả thật và hạng mục chưa làm, Bảng 4.1 chu kỳ 3 s, hạn chế. `build_docx.py`: bảng FIGS mới, regex chú thích nhận số hai chữ số.
+- Build `drafts/bao-cao-do-an-2.docx` + PDF (49 trang, 20 hình). Chưa tạo phiên bản trong `versions/` (chờ người dùng duyệt).
+
+## 2026-12-02 19:50 — Dashboard: biểu đồ ít dao động hơn
+- Yêu cầu: biểu đồ nhiệt độ dao động quá nhiều (29,0–29,9 °C chiếm cả trục).
+- Làm: `dashboard/generate.py` cho hai biểu đồ lịch sử dùng timewindow riêng (realtime 15 phút, aggregation AVG 30 s); sinh lại `environment-monitor.json`; cập nhật dashboard `1f484d40-…` trên ThingsBoard Cloud qua REST (HTTP 200); thêm ghi chú vào `dashboard/README.md`.
+- Kết quả: tải lại dashboard, đường nhiệt độ/độ ẩm mượt hơn rõ; bảng lịch sử/CSV vẫn là số gốc.
+- Chưa làm: chưa commit.

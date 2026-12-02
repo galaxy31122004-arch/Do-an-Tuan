@@ -473,21 +473,17 @@
             }
           ],
           "timewindow": {
-            "hideAggregation": false,
-            "hideAggInterval": false,
-            "hideTimezone": false,
+            "displayValue": "",
             "selectedTab": 0,
             "realtime": {
               "realtimeType": 0,
-              "timewindowMs": 3600000,
-              "quickInterval": "CURRENT_DAY",
-              "interval": 30000
+              "interval": 30000,
+              "timewindowMs": 900000
             },
             "aggregation": {
               "type": "AVG",
-              "limit": 25000
-            },
-            "timezone": null
+              "limit": 2000
+            }
           },
           "showTitle": true,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -715,7 +711,7 @@
           "showTitleIcon": false,
           "titleIcon": "thermostat",
           "iconColor": "#1F6BDD",
-          "useDashboardTimewindow": true,
+          "useDashboardTimewindow": false,
           "displayTimewindow": true,
           "titleFont": {
             "size": 16,
@@ -793,21 +789,17 @@
             }
           ],
           "timewindow": {
-            "hideAggregation": false,
-            "hideAggInterval": false,
-            "hideTimezone": false,
+            "displayValue": "",
             "selectedTab": 0,
             "realtime": {
               "realtimeType": 0,
-              "timewindowMs": 3600000,
-              "quickInterval": "CURRENT_DAY",
-              "interval": 30000
+              "interval": 30000,
+              "timewindowMs": 900000
             },
             "aggregation": {
               "type": "AVG",
-              "limit": 25000
-            },
-            "timezone": null
+              "limit": 2000
+            }
           },
           "showTitle": true,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1035,7 +1027,7 @@
           "showTitleIcon": false,
           "titleIcon": "thermostat",
           "iconColor": "#1F6BDD",
-          "useDashboardTimewindow": true,
+          "useDashboardTimewindow": false,
           "displayTimewindow": true,
           "titleFont": {
             "size": 16,

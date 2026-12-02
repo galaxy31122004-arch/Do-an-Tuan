@@ -15,13 +15,27 @@ PARTS = ['03-mo-dau.md', '04-chuong-1.md', '05-chuong-2.md', '06-chuong-3.md', '
 FIG = D / 'figures'
 FIGS = {  # caption prefix -> (image, caption, width cm)
     'Hình 2.1': ('so-do-khoi.png', 'Hình 2.1. Sơ đồ khối hệ thống', 16),
-    'Hình 2.2': ('so-do-nguyen-ly.png', 'Hình 2.2. Sơ đồ nguyên lý toàn mạch (KiCad)', 16),
-    'Hình 2.3': ('pcb-top.png', 'Hình 2.3. Mạch in hai lớp, mặt trên (dựng 3D từ KiCad)', 14),
-    'Hình 2.4': ('pcb-3d.png', 'Hình 2.4. Mạch in nhìn nghiêng (dựng 3D từ KiCad)', 15),
+    'Hình 2.2': ('khoi-nguon.png', 'Hình 2.2. Sơ đồ nguyên lý khối nguồn 12 V → 5 V', 15),
+    'Hình 2.3': ('khoi-at89s52.png', 'Hình 2.3. Sơ đồ nguyên lý khối vi điều khiển AT89S52 (thạch anh, reset, tụ lọc)', 14),
+    'Hình 2.4': ('khoi-isp.png', 'Hình 2.4. Cổng nạp ISP J3 cho mạch nạp Burn-E', 8),
+    'Hình 2.5': ('khoi-dht11.png', 'Hình 2.5. Sơ đồ nguyên lý khối cảm biến DHT11', 8),
+    'Hình 2.6': ('khoi-nut.png', 'Hình 2.6. Sơ đồ nguyên lý nút chuyển trang', 8),
+    'Hình 2.7': ('khoi-oled.png', 'Hình 2.7. Sơ đồ nguyên lý khối màn hình OLED (I²C, 3,3 V)', 10),
+    'Hình 2.8': ('khoi-txs-esp32.png', 'Hình 2.8. Sơ đồ nguyên lý khối chuyển mức TXS0108E và ESP32-C3', 16),
+    'Hình 2.9': ('khoi-relay.png', 'Hình 2.9. Sơ đồ nguyên lý khối điều khiển relay cách ly quang PC817', 15),
+    'Hình 2.10': ('so-do-nguyen-ly.png', 'Hình 2.10. Sơ đồ nguyên lý toàn mạch (KiCad)', 16),
+    'Hình 2.11': ('pcb-top.png', 'Hình 2.11. Mạch in hai lớp, mặt trên (dựng 3D từ KiCad)', 14),
+    'Hình 2.12': ('pcb-3d.png', 'Hình 2.12. Mạch in nhìn nghiêng (dựng 3D từ KiCad)', 15),
+    'Hình 2.13': ('thuc-te-pcb-tran.jpg', 'Hình 2.13. Mạch in thực tế, mặt trên, chưa hàn linh kiện', 12),
     'Hình 3.1': ('luu-do-at89s52.png', 'Hình 3.1. Lưu đồ vòng lặp chính firmware AT89S52', 11),
     'Hình 3.2': ('luu-do-esp32.png', 'Hình 3.2. Lưu đồ firmware ESP32-C3', 11),
+    'Hình 3.3': ('dashboard-that.png', 'Hình 3.3. Giao diện dashboard ThingsBoard Cloud với dữ liệu thật từ mạch (ngày 02/12/2026)', 16),
+    'Hình 4.1': ('thuc-te-dau-nap-burn-e.jpg', 'Hình 4.1. Đầu nạp Burn-E (thứ tự chân MCLR, VDD, GND, PGD, PGC, AUX) dùng nạp AT89S52 qua cổng ISP J3', 7),
+    'Hình 4.2': ('thuc-te-mach-lap.jpg', 'Hình 4.2. Mạch thực tế sau khi lắp ráp', 12),
+    'Hình 4.3': ('thuc-te-oled-chay.jpg', 'Hình 4.3. OLED hiển thị nhiệt độ, độ ẩm, trạng thái relay và giờ sau khi đồng bộ NTP', 11),
+    'Hình 4.4': ('thuc-te-oled-sensor-error.jpg', 'Hình 4.4. OLED báo lỗi cảm biến khi DHT11 chưa nối đúng', 11),
 }
-SKIP_CAPTION = ('Hình 3.3', 'Ví dụ minh họa')
+SKIP_CAPTION = ('Hình 9.9', 'Ví dụ minh họa')
 
 doc = docx.Document(str(TEMPLATE))
 FONT = 'Times New Roman'
@@ -168,7 +182,7 @@ for part in PARTS:
         if s.startswith('### '): doc.add_paragraph(s[4:], style='Heading 3'); continue
         if s.startswith('## '): doc.add_paragraph(s[3:], style='Heading 2'); continue
         if s.startswith('# '): doc.add_paragraph(s[2:], style='Heading 1'); continue
-        m = re.match(r'^\*(Hình \d\.\d)', s)
+        m = re.match(r'^\*(Hình \d\.\d+)\.', s)
         if m or s.startswith(SKIP_CAPTION) or s.startswith('*' + SKIP_CAPTION[1]):
             if m and m[1] in FIGS: picture(*FIGS[m[1]])
             elif s.startswith('*Ví dụ'): caption(s.strip('*'))

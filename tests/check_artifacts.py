@@ -49,7 +49,7 @@ assert any(row['Reference']=='U1' and 'AT89S52' in row['Component'] for row in r
 assert any('C2' in row['Reference'].split(',') and '10 µF' in row['Component'] for row in rows)
 
 # The delivered image must be valid Intel HEX, fit AT89S52's 8KB, and match sources.
-release=root/'firmware/v0.4.3/at89s52/release'
+release=root/'firmware/v0.4.4/at89s52/release'
 manifest=json.loads((release/'build-info.json').read_text())
 hexfile=release/'environment-monitor.hex'
 assert hashlib.sha256(hexfile.read_bytes()).hexdigest()==manifest['hex_sha256']

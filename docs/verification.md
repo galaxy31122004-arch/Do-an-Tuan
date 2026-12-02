@@ -33,3 +33,24 @@
 - PlatformIO `esp32c3`: build thành công, RAM 40.404/327.680 byte, Flash 949.766/1.310.720 byte. `demo`: RAM 40.412/327.680 byte, Flash 949.908/1.310.720 byte.
 
 Các giới hạn này được ghi trong README/hướng dẫn. Chưa nạp thiết bị hoặc tạo dịch vụ cloud ngoài. Tài khoản/thiết bị/profile/rule chain demo chỉ nằm trên ThingsBoard localhost.
+
+## Cập nhật 2026-12-01/02 — mạch thật
+
+Nguồn: `documents/work-log.md` (log ESP32 qua COM16, dữ liệu ThingsBoard Cloud đọc qua API, quan sát của người dùng).
+
+**Đã chạy trên phần cứng:**
+- Burn-E nạp và Verify AT89S52 (v0.2.0, v0.4.0, v0.4.1, v0.4.2). Một chip AT89S52 hỏng (Detect `FFFFFF`) sau lần nạp lỗi giữa chừng; chip thay vào nạp bình thường trên cùng mạch.
+- DHT11 → AT89S52 → OLED: nhiệt độ, độ ẩm, giờ UTC+7 hiển thị; nút đổi trang.
+- UART AT89S52 ↔ ESP32 qua TXS0108E hai chiều: `UART errors=0`.
+- ESP32-C3: Wi-Fi, NTP, HTTPS tới ThingsBoard Cloud (HTTP 200). v0.4.1 trở đi: frame M khoảng mỗi 3–4 s, mỗi frame được gửi.
+- Công tắc web → ESP32: log `Relay command: OFF/ON/AUTO`; telemetry `relay_manual=true`, `relay=false` khớp lệnh OFF (2026-12-02 18:02).
+- Wi-Fi v0.4.3: kết nối DNT khoảng 2 s sau khởi động; OLED có giờ (người dùng xác nhận).
+- Người dùng thấy OLED v0.4.2 "nhanh hơn hẳn", nhưng sau đó ảnh chụp cho thấy các dòng độ ẩm/relay/giờ bị chồng lên nhau; v0.4.4 làm chậm I2C lại một ít và vẽ lại toàn bộ định kỳ. v0.4.4 chưa nạp lên mạch tại thời điểm ghi.
+
+**Phát hiện và sửa:** điểm 0,9 °C lạ trên dashboard (lọc ở ESP32 từ v0.4.0); v0.4.0 tính lịch mỗi vòng làm frame thưa còn khoảng 40 s (sửa ở v0.4.1); OLED vẽ chậm do `delay_us` trong từng bit I2C (v0.4.2); Wi-Fi quét sót mạng thì chờ 5 phút (v0.4.3).
+
+**Chưa kiểm chứng:**
+- Relay đóng cắt thật: chưa cấp 12 V; relay đang lắp là SRD-05VDC, thiết kế cần SRD-12VDC.
+- OLED v0.4.4 trên mạch; dạng sóng I2C qua TXS0108E chưa đo bằng máy hiện sóng/logic analyzer.
+- Alarm rules trên ThingsBoard Cloud, chạy dài nhiều giờ, độ chính xác DHT11 so với nhiệt kế chuẩn.
+- `test_at89s52_sim.py`: phần DHT11 và R-frame lúc PASS lúc FAIL giữa các lần chạy (cả build v0.2.0), phần S/T luôn PASS; nguyên nhân chưa xác minh.
