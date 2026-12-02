@@ -181,3 +181,88 @@
 ## 2026-12-01 21:36 — Mạch chạy: OLED có số đo và giờ
 - Chip khớp HEX v0.2.0 100%. OLED: 29.9 C, 78.0 %, RELAY OFF, 2026-12-01 21:36:08. Lưu ảnh oled-chay-dung.jpg.
 - Chưa kiểm chứng: độ chính xác, UART AT89S52 → ESP32, cloud, relay, nút trang, nguồn 12 V.
+
+## 2026-12-01 21:38 — Commit và chuẩn bị ThingsBoard
+- Commit 769f06e trên nhánh docs/lap-mach-that (chưa push). Tạo secrets.h (ngoài git) với ISRG Root X1; host và token còn là giá trị mẫu.
+- Chưa kiểm chứng: cloud, UART AT89S52 → ESP32.
+
+## 2026-12-01 21:44 — Tạo device ThingsBoard
+- Yêu cầu: người dùng bảo làm giúp, đã đăng nhập. Tạo device ENV-MONITOR-01 trên thingsboard.cloud (profile default); điền IOT_ORIGIN trong secrets.h. Token do người dùng tự dán.
+- Đã import dashboard/environment-monitor.json lên thingsboard.cloud ("ENV Monitor — AT89S52 + ESP32-C3"). Chưa có token trong secrets.h, chưa nạp ESP32, chưa có dữ liệu thật.
+
+## 2026-12-01 21:53 — Nạp ESP32 có cấu hình cloud, gửi được ThingsBoard
+- Người dùng tự lưu token bằng D:/Downloads/t.ps1. Build + upload esp32c3 đạt, hash verified.
+- Log 21:52:00–21:53:10: 7 lần HTTP 200, 1 lần HTTP -11 (seq 91), UART errors=0; seq tăng, xác nhận UART AT89S52 → ESP32.
+- Chưa kiểm chứng: chạy lâu, relay, nút trang, 12 V, alarm rule, độ chính xác DHT11.
+
+## 2026-12-01 22:03 — v0.3.0: công tắc relay trên web
+- Yêu cầu: thêm công tắc relay trên web. Tạo firmware/v0.3.0 (AT89S52 + ESP32), thêm 2 widget dashboard, frame R, test mô phỏng.
+- Kiểm tra: mô phỏng AT89S52 đạt (stack 0xf2), test giao thức đạt (sửa ca cờ 7 lỗi thời), check_artifacts đạt, ESP32 build + nạp COM16 đạt, telemetry HTTP 200. Import dashboard lần 2 trên thingsboard.cloud; bấm thử 2 công tắc rồi trả về AUTO/OFF (xem log ESP32).
+- Chưa kiểm chứng: AT89S52 v0.3.0 chưa nạp; relay thật, OLED WEB, mất mạng về tự động trên mạch.
+
+## 2026-12-02 — Thay AT89S52 sau khi chip cũ mất Detect
+- Yêu cầu: chip cũ không Detect được (ID FFFFFF) sau một lần nạp lỗi giữa chừng.
+- Thực hiện: người dùng cắm một AT89S52 khác vào cùng mạch và nạp bằng Burn-E.
+- Kết quả: chip mới nhận và nạp bình thường, vậy lỗi nằm ở chip cũ, không phải ở mạch hay Burn-E. Nguyên nhân chip cũ hỏng chưa xác định.
+- Chưa kiểm tra: HEX đã nạp có phải v0.3.0 (`02 00 6D 32`) không, OLED "WEB" và công tắc relay trên web với chip mới.
+
+## 2026-12-02 — Nạp v0.3.0 vào AT89S52 mới
+- Lần nạp đầu của chip mới dùng bộ đệm đọc từ chip (toàn FF), nên chip vẫn trống và OLED tối.
+- Claude nạp HEX v0.3.0 vào bộ đệm Burn-E (dòng 0000 = `02 00 6D 32`), tắt Clear Buffer When Erase, đặt Speed 1/5 khi Burn-E đang rút.
+- Người dùng tự bấm Program All. Kết quả: OLED sáng (theo người dùng báo).
+- Chưa kiểm tra: công tắc relay trên web với chip mới, chữ "WEB" trên OLED, phần cứng relay.
+
+## 2026-12-02 17:50 — Đồ thị dạng đường, lọc số đo lạ, gửi nhanh hơn
+- Yêu cầu: đồ thị chấm rời khó xem, độ trễ cao, có điểm 0 độ, relay không bật.
+- Dữ liệu ThingsBoard (đọc qua API trong trình duyệt): có một điểm 0.9 °C lúc 17:29:54 giữa các điểm khoảng 30 °C. `relay_manual` vẫn false (Manual control chưa bật), relay ở chế độ tự động và `relay`=true từ 17:38:45 khi nhiệt độ đạt 32.4 °C.
+- Dashboard `1f484d40-…` (bản có công tắc): đổi hai đồ thị sang đường liền làm mượt, bỏ chấm; cửa sổ thời gian thực 15 phút. `dashboard/generate.py` sửa tương ứng, đã sinh lại `environment-monitor.json`; `check_artifacts.py` PASS.
+- ESP32 v0.3.0 (chưa phát hành, sửa tại chỗ): `SEND_INTERVAL_MS` 10000 → 2000 (gửi mỗi khung mới, khoảng 3 s); thêm `plausible()` giữ lại số đo nhảy quá 5 °C hoặc 15 %RH, và số đo đầu tiên sau khởi động, cho tới khi số đo kế tiếp xác nhận. Build thành công; nạp thất bại vì COM16 biến mất (ESP32 đã bị rút).
+- Chưa kiểm tra: nạp ESP32, giao diện đồ thị mới (trang dashboard tải mãi chưa xong khi chụp), relay vật lý (cuộn relay cần nguồn +12V theo thiết kế).
+
+## 2026-12-02 17:58 — AT89S52 v0.3.0: relay theo lệnh web ngay, đồng hồ cập nhật mỗi giây
+- Yêu cầu: độ trễ AT89S52 lớn.
+- `firmware/v0.3.0/at89s52/main.c` (chưa phát hành, sửa tại chỗ): quyết định relay (auto/web) áp dụng mỗi vòng lặp 10 ms thay vì chỉ ở lần đọc DHT11 (khoảng 3 s); giữa hai lần đọc chỉ vẽ lại dòng giờ khi giây đổi; thêm `to_screen_time()`/`clock_text()` (reentrant) để không nhân đôi code inline của lịch.
+- Build: ROM 7495/8192 byte; HEX dòng 0000 = `02 00 6C 32`. `test_at89s52_sim.py` PASS (stack peak 0xF4 = đúng giới hạn kiểm thử), `check_artifacts.py` PASS.
+- Claude nạp HEX mới vào bộ đệm Burn-E (Clear Buffer tắt, Speed 1/5); chưa ghi vào chip.
+- Chưa kiểm tra: nạp chip, chạy trên phần cứng, nạp ESP32 bản mới.
+
+## 2026-12-02 18:00 — Tách bản sửa độ trễ thành firmware v0.4.0
+- Yêu cầu: bản sửa phải có phiên bản mới (v0.4.0), không sửa đè v0.3.0.
+- Chép `firmware/v0.3.0` → `firmware/v0.4.0` (bỏ `.pio`, `build`). Khôi phục nguồn v0.3.0 về bản gốc; đã kiểm tra bằng cách chạy lại `patch3.py` trên v0.2.0 và diff: `main.c`, `protocol.h`, `settings.h` trùng khớp, `main.cpp` chỉ khác ở lỗi `\n` đã sửa sau đó.
+- HEX v0.3.0 build lại: 7683 byte, dòng 0000 `02 00 6C 32`, khác bản đã nạp hôm qua (`02 00 6D 32`). Chưa rõ nguyên nhân; bản cũ không còn lưu.
+- v0.4.0: AT89S52 7495/8192 byte (`02 00 6C 32`); ESP32 build OK (Flash 72.9 %). Tests trỏ sang v0.4.0: `check_artifacts.py` PASS, `test_at89s52_sim.py` PASS (stack peak 0xF4). `firmware/README.md` thêm dòng v0.4.0, v0.3.0 ghi đóng băng; AGENTS.md thêm `firmware/v0.4.0/esp32` vào wifi-projects.
+- Bộ đệm Burn-E đã nạp HEX từ `firmware/v0.4.0/...`. Chưa nạp chip và ESP32.
+
+## 2026-12-02 18:05 — Nạp ESP32 v0.4.0; sửa vòng lặp chậm của AT89S52 v0.4.0
+- ESP32 v0.4.0: pull-wifi, make-wifi-secrets, upload COM16 OK (Hash verified). Log: Wi-Fi DNT, `Relay command: OFF` (Manual control đã bật), telemetry HTTP 200, UART errors=0; "Held back reading 34.9 C 93.0 %RH" (bộ lọc hoạt động).
+- Phát hiện: khung AT89S52 chỉ tới khoảng mỗi 40 s (seq 6 → 7 từ 17:56:29 đến 17:57:10). Nguyên nhân suy ra: bản v0.4.0 đầu tiên tính lịch (chia 32 bit) ở mỗi vòng 10 ms.
+- Sửa `firmware/v0.4.0/at89s52/main.c` (chưa phát hành): chỉ vẽ lại dòng giờ khi có khung T mới (`clock_new`, khoảng 1 lần/giây). Build 7435 byte; sim PASS, stack peak 0xEE; check_artifacts PASS. HEX mới đã nạp vào bộ đệm Burn-E; chưa nạp chip.
+
+## 2026-12-02 18:10 — Tách bản sửa vòng lặp chậm thành v0.4.1
+- Người dùng đã nạp AT89S52 v0.4.0 (bản lỗi chậm). Để không trùng số, bản sửa chuyển sang `firmware/v0.4.1/`; `v0.4.0` trả về đúng bản đã nạp (build lại 7495 byte, khớp kích thước bản nạp) và đóng băng.
+- v0.4.1: AT89S52 7435 byte; ESP32 giống hệt v0.4.0 (không cần nạp lại). Tests, `firmware/README.md`, AGENTS wifi-projects trỏ sang v0.4.1. `check_artifacts.py` PASS.
+- `test_at89s52_sim.py`: phần S/T PASS, phần DHT11 lúc PASS lúc FAIL qua nhiều lần chạy, và lỗi cả với build v0.4.0 và v0.2.0 (trước đó cùng ngày PASS cả). Stack peak đổi giữa các lần chạy (0xED–0xF1). Nghi do thời gian chạy của uCsim không ổn định; chưa xác minh.
+- Bộ đệm Burn-E đã nạp HEX v0.4.1; chưa nạp chip.
+
+## 2026-12-02 18:03 — Kiểm tra v0.4.1 trên mạch
+- Người dùng nạp AT89S52 v0.4.1. Log ESP32 (COM16): khung M mỗi khoảng 3–4 s (seq 9→17 từ 18:02:04 đến 18:02:30), mỗi khung được gửi lên ThingsBoard (HTTP 200), UART errors=0, `Relay command: OFF`.
+- ThingsBoard lúc 18:02:35: 29.4 °C, 88 %RH, `relay_manual`=true, `relay`=false (khớp với lệnh web OFF).
+- Chưa kiểm tra: gạt Relay switch sang ON, chữ WEB trên OLED, relay vật lý (chưa có 12 V).
+
+## 2026-12-02 18:10 — v0.4.2: OLED vẽ nhanh hơn
+- Yêu cầu: OLED hiển thị không tốt và rất trễ.
+- Nguyên nhân suy ra từ code (chưa đo trên mạch): mỗi bit I2C gọi `delay_us(5)` ba lần, mỗi lần khoảng 25 µs vì phải cài Timer0; mỗi lần làm mới vẽ lại cả 8 dòng. Ước tính gần 1 s cho một màn hình, quét lần lượt từng dòng.
+- `firmware/v0.4.2/` (chép từ v0.4.1): I2C bỏ delay trong bit, chỉ còn 4 NOP quanh START/STOP; `full_redraw` để dòng tiêu đề, dòng trống và chân trang chỉ vẽ khi khởi tạo hoặc đổi trang. ESP32 không đổi.
+- Build 7399/8192 byte. `check_artifacts.py` PASS; `test_at89s52_sim.py` PASS cả 2 lần chạy (stack peak 0xEF). README, tests, AGENTS trỏ sang v0.4.2; v0.4.1 ghi đóng băng.
+- Bộ đệm Burn-E đã nạp HEX v0.4.2. Chưa nạp chip; chưa đo tốc độ I2C thật (dây dài hoặc điện dung lớn có thể cần chậm lại).
+
+## 2026-12-02 18:15 — v0.4.2 trên mạch thật
+- Người dùng nạp AT89S52 v0.4.2 và báo OLED "nhanh hơn hẳn" (quan sát bằng mắt, chưa đo thời gian).
+- Chưa kiểm tra: gạt Relay switch ON và chữ WEB trên OLED, relay vật lý (chưa có 12 V), chạy dài.
+
+## 2026-12-02 18:13 — v0.4.3: ESP32 kết nối Wi-Fi lại nhanh hơn
+- Yêu cầu: cắm ESP32 nhưng OLED chưa có giờ.
+- Log 18:10:48: "[wifi] no known network in range" → mở portal; module chỉ thử lại sau 5 phút nên không có NTP/giờ. Sau khi khởi động lại (mở cổng COM) thì kết nối DNT được.
+- Skill `esp32-wifi-provisioning` (`templates/arduino/wifi_nvs.cpp`, SKILL.md): quét tối đa 3 lần; không thấy mạng nào thì vẫn thử mạng kết nối được lần trước; khi đang mở portal và không ai vào, thử lại mỗi 30 s (trước 5 phút).
+- `firmware/v0.4.3/` (chép từ v0.4.2, thay `wifi_nvs.cpp` bằng template mới; AT89S52 không đổi). check_artifacts PASS. Nạp ESP32 COM16 OK: 18:12:26 kết nối DNT, telemetry HTTP 200 khoảng mỗi 3–4 s, UART errors=0.
+- Chưa kiểm tra: trường hợp lần quét đầu bỏ sót mạng (chưa tái hiện được).

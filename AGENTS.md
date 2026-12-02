@@ -98,5 +98,5 @@ Firmware dùng WiFi trong workspace này theo skill `esp32-wifi-provisioning` (`
 - Trước mỗi lần nạp (board đã cắm): đọc mạng đã nhập trên board → sinh lại file mạng → build → upload:
   - `powershell -ExecutionPolicy Bypass -File D:\Personal-Skills\esp32-wifi-provisioning\scripts\pull-wifi-from-board.ps1 -Port COM<n>`
   - `powershell -ExecutionPolicy Bypass -File D:\Personal-Skills\esp32-wifi-provisioning\scripts\make-wifi-secrets.ps1 -Project <thư mục có platformio.ini>`
-- Dự án đã bật WiFi: `firmware/v0.2.0/esp32` <!-- wifi-projects -->
+- Dự án đã bật WiFi: `firmware/v0.2.0/esp32`, `firmware/v0.3.0/esp32`, `firmware/v0.4.0/esp32`, `firmware/v0.4.1/esp32`, `firmware/v0.4.2/esp32`, `firmware/v0.4.3/esp32` <!-- wifi-projects -->
 <!-- /esp32-wifi-provisioning -->

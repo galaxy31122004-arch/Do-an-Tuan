@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--s51', required=True)
-parser.add_argument('--build-dir', type=Path, default=ROOT / 'firmware/v0.2.0/at89s52/build')
+parser.add_argument('--build-dir', type=Path, default=ROOT / 'firmware/v0.4.3/at89s52/build')
 args = parser.parse_args()
 listing = (args.build_dir / 'main.rst').read_text()
 
@@ -85,3 +85,27 @@ for short, long in [(26, 70), (22, 65), (30, 75)]:
     output, peak = run(commands)
     assert re.search(r'0x[0-9a-f]+\s+41 00 19 00 5a', output), output[-3000:]
     print(f'PASS: DHT11 {short}/{long} us pulses, all 40 bits decoded')
+
+# v0.3.0 web relay command: `$R,mode*CRC`; bad CRC or mode must not change it.
+def relay_mode_after(frames):
+    commands = [f'break {address("_control"):#x}', 'run 0']
+    for frame in frames:
+        commands += [put('iram', address('_rx'), frame.encode() + b'\0'),
+                     put('iram', address('_rx_ready'), [1]), 'step', 'run']
+    commands += [f'dump iram {address("_relay_mode"):#x} {address("_relay_mode"):#x}']
+    output, _ = run(commands)
+    return int(re.findall(rf'0x{address("_relay_mode"):02x}\s+([0-9a-f]{{2}})', output)[-1], 16)
+
+
+def frame(body):
+    return f'${body}*{crc(body):02X}'
+
+
+link = frame('S,1,1,1793499990')  # marks the ESP32 link alive
+on = frame('R,2')
+assert relay_mode_after([on]) == 0, 'without an S frame the link is lost: must stay automatic'
+assert [relay_mode_after([link, frame(f'R,{m}')]) for m in (0, 1, 2)] == [0, 1, 2]
+for bad in ['$R,0*00', frame('R,3'), frame('R,21'), frame('R,')]:
+    assert relay_mode_after([link, on, bad]) == 2, bad
+assert relay_mode_after([link, on, frame('R,0')]) == 0
+print('PASS: R frame sets relay mode; bad CRC, bad modes and lost link are safe')

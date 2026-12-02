@@ -58,8 +58,8 @@ def main():
         for threshold in cfg['settings'].get('thresholds',[]):
             threshold['units']=unit
         data_key=key(telemetry,title,color)
-        # Points make an offline interval visible without drawing an interpolated bridge.
-        data_key['settings']={'type':'line','yAxisId':'default','showInLegend':True,'lineSettings':{'showLine':False,'showPoints':True,'pointSize':4,'smooth':False}}
+        # Continuous smoothed line (user preference); an offline interval is bridged by a straight segment.
+        data_key['settings']={'type':'line','yAxisId':'default','showInLegend':True,'lineSettings':{'showLine':True,'step':False,'smooth':True,'lineWidth':2,'showPoints':False,'showPointLabel':False}}
         cfg.update(datasources=datasource([data_key]),useDashboardTimewindow=True,displayTimewindow=True,enableDataExport=True,units=unit)
     cfg=json.loads(table['descriptor']['defaultConfig'])
     cfg.update(datasources=datasource([key('temperature','Temperature'),key('humidity','Humidity'),key('sensor_ok','Sensor valid'),key('time_ok','Time valid'),key('demo','Simulated data')]),useDashboardTimewindow=True,enableDataExport=True)
@@ -84,10 +84,18 @@ def main():
     card('Simulation mode','demo','',16,26,'#d97706')
     card('Relay (fan)','relay','',0,30,'#475569',icon='mode_fan')
 
+    # Web relay control: shared attributes read by the ESP32 (firmware v0.3.0 and later).
+    switch = fetch('system/widget_types/update_shared_boolean_attribute.json')
+    for title,attribute,x,on,off in [('Manual control','relay_manual',8,'WEB control','AUTO by temperature'),('Relay switch','relay_on',16,'ON','OFF')]:
+        cfg=json.loads(switch['descriptor']['defaultConfig'])
+        cfg.update(datasources=datasource([key(attribute,title,kind='attribute')]))
+        cfg['settings'].update(widgetTitle=title,trueValue=on,falseValue=off,showResultMessage=True)
+        add(dict(typeFullFqn='system.'+switch['fqn'],type='latest',config=cfg),title,x,30,8,4)
+
     result=dict(title='ENV Monitor — AT89S52 + ESP32-C3',image=None,mobileHide=False,mobileOrder=0,
         configuration=dict(description='DHT11 / NTP / SSD1315 — One-device IoT monitoring',
             widgets=widgets,entityAliases={ALIAS:dict(id=ALIAS,alias='ENV-MONITOR-01',filter=dict(type='entityName',entityType='DEVICE',resolveMultiple=False,entityNameFilter='ENV-MONITOR-01'))},
-            timewindow=dict(displayValue='',selectedTab=0,realtime=dict(interval=1000,timewindowMs=3600000),aggregation=dict(type='NONE',limit=2000)),
+            timewindow=dict(displayValue='',selectedTab=0,realtime=dict(realtimeType=0,interval=1000,timewindowMs=900000),aggregation=dict(type='NONE',limit=2000)),
             settings=dict(stateControllerId='entity',showTitle=True,showDashboardsSelect=False,showDashboardTimewindow=True,showDashboardExport=True,toolbarAlwaysOpen=True),
             states=dict(default=dict(name='Environment monitoring',root=True,layouts=dict(main=dict(widgets=layout,gridSettings=dict(columns=24,backgroundColor='#f1f5f9',margin=12,outerMargin=True,mobileRowHeight=55,layoutType='default')))))))
     (ROOT/'environment-monitor.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')

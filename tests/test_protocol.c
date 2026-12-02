@@ -1,8 +1,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
-#include "../firmware/v0.2.0/common/protocol.h"
-#include "../firmware/v0.2.0/common/clock.h"
+#include "../firmware/v0.4.3/common/protocol.h"
+#include "../firmware/v0.4.3/common/clock.h"
 
 int main(void) {
     assert(frame_crc("123456789")==0xF4); /* CRC-8/SMBUS published check vector. */
@@ -19,7 +19,7 @@ int main(void) {
     assert(!parse_measurement(swapped,&m));
     wire[strlen(wire)-1] = wire[strlen(wire)-1] == '0' ? '1' : '0';
     assert(!parse_measurement(wire, &m));
-    const char *bad[] = {"M,1,1761955200,99999,500,3", "M,1,1761955200,250,1001,3", "M,1,1761955200,250,500,7", "M,1,1761955200,250,500,3,9", "M,1,4294967296,250,500,3", "M,-1,1761955200,250,500,3"};
+    const char *bad[] = {"M,1,1761955200,99999,500,3", "M,1,1761955200,250,1001,3", "M,1,1761955200,250,500,16", "M,1,1761955200,250,500,3,9", "M,1,4294967296,250,500,3", "M,-1,1761955200,250,500,3"};
     for(unsigned i=0; i<sizeof bad/sizeof bad[0]; ++i) {
         snprintf(wire,sizeof wire,"$%s*%02X",bad[i],frame_crc(bad[i]));
         assert(!parse_measurement(wire,&m));

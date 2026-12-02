@@ -1,0 +1,10 @@
+#pragma once
+/* Copy to secrets.h. Never commit device credentials. Wi-Fi networks live in wifi_secrets.h (generated). */
+/* Origin only, no trailing slash. The device HTTP API must be enabled. */
+#define IOT_ORIGIN "https://YOUR_THINGSBOARD_HOST"
+#define IOT_TOKEN "YOUR_DEVICE_ACCESS_TOKEN"
+/* PEM root CA of your deployment. TLS verification is mandatory. */
+static const char IOT_ROOT_CA[] = R"PEM(-----BEGIN CERTIFICATE-----
+REPLACE_WITH_YOUR_DEPLOYMENT_ROOT_CA
+-----END CERTIFICATE-----
+)PEM";
