@@ -298,3 +298,8 @@
 - Làm: `dashboard/generate.py` cho hai biểu đồ lịch sử dùng timewindow riêng (realtime 15 phút, aggregation AVG 30 s); sinh lại `environment-monitor.json`; cập nhật dashboard `1f484d40-…` trên ThingsBoard Cloud qua REST (HTTP 200); thêm ghi chú vào `dashboard/README.md`.
 - Kết quả: tải lại dashboard, đường nhiệt độ/độ ẩm mượt hơn rõ; bảng lịch sử/CSV vẫn là số gốc.
 - Chưa làm: chưa commit.
+
+## 2026-12-02 19:55 — Commit
+- Yêu cầu: "commit đi".
+- Làm: commit `6655e85` trên nhánh `docs/lap-mach-that` (firmware v0.4.4, hình báo cáo, dashboard mượt hơn, tài liệu, ảnh nguồn). Đã kiểm tra chỉ có `secrets.example.h` (placeholder), không có secret thật.
+- Chưa làm: chưa push; v0.4.4 chưa kiểm tra trên mạch.
