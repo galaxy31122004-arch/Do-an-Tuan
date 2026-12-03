@@ -48,17 +48,3 @@
 [10] SDCC, *Small Device C Compiler User Guide* (gồm trình hợp dịch sdas8051). [Trực tuyến]: https://sdcc.sourceforge.net/
 
 [11] KiCad, *KiCad 10 Documentation*. [Trực tuyến]: https://docs.kicad.org/
-
-# PHỤ LỤC
-
-## Phụ lục A. Bảng vật tư
-
-(Bảng vật tư đầy đủ gồm 42 chi tiết, lấy từ `hardware/BOM.md`.)
-
-## Phụ lục B. Sơ đồ nguyên lý
-
-(Sơ đồ nguyên lý xuất từ KiCad.)
-
-## Phụ lục C. Mã nguồn
-
-Mã nguồn đầy đủ của firmware AT89S52 viết bằng hợp ngữ (`firmware/v0.5.0/at89s52/main.asm`), firmware ESP32-C3 (`firmware/v0.5.0/esp32/src/main.cpp`) và giao thức phía ESP32-C3 (`firmware/v0.5.0/common/protocol.h`) được lưu trong kho mã nguồn của đề tài.

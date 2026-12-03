@@ -15,7 +15,7 @@ Xuất phát từ nhu cầu trên, nhóm chọn đề tài **“Thiết kế h�
 - Lập trình ESP32-C3 kết nối Wi-Fi, đồng bộ giờ NTP, gửi dữ liệu lên nền tảng ThingsBoard và tự kết nối lại khi mất mạng.
 - Xây dựng dashboard web hiển thị số đo mới nhất, biểu đồ lịch sử, lọc theo thời gian, xuất CSV và cảnh báo vượt ngưỡng.
 - Điều khiển relay qua opto cách ly PC817 theo nhiệt độ có trễ (bật khi ≥ 32,0 °C, tắt khi ≤ 30,0 °C).
-- Thiết kế sơ đồ nguyên lý và mạch in trên KiCad; lập bảng vật tư và dự toán chi phí.
+- Thiết kế sơ đồ nguyên lý và mạch in trên KiCad.
 - Xây dựng kế hoạch kiểm thử cho toàn bộ luồng đo, hiển thị, truyền dữ liệu và điều khiển.
 
 ## 3. Đối tượng và phạm vi nghiên cứu
@@ -34,7 +34,7 @@ Xuất phát từ nhu cầu trên, nhóm chọn đề tài **“Thiết kế h�
 
 ## 5. Bố cục báo cáo
 
-Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục, báo cáo gồm bốn chương:
+Ngoài phần Mở đầu, Kết luận và Tài liệu tham khảo, báo cáo gồm bốn chương:
 
 - **Chương 1. Tổng quan và cơ sở lý thuyết:** giới thiệu hệ thống IoT giám sát môi trường và các linh kiện, giao thức sử dụng.
 - **Chương 2. Thiết kế phần cứng:** sơ đồ khối, thiết kế từng khối, sơ đồ nguyên lý, mạch in và bảng vật tư.

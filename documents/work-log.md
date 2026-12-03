@@ -358,3 +358,23 @@
 ## 2026-12-03 15:15 — Merge docs/lap-mach-that vào main
 - Người dùng đồng ý merge. Fast-forward `main` 03ded04 → a5bab4a và push lên origin; nhánh và main trùng nhau.
 - Chưa làm: tag `v0.5.0`, GitHub Release kèm HEX, bản giao trong `versions/firmware/` (firmware chưa chạy trên mạch thật).
+
+## 2026-12-03 15:30 — Bỏ phần Phụ lục khỏi báo cáo
+- Yêu cầu: bỏ phần phụ lục, ghi lại thành rule.
+- `08-ket-luan-tltk-phu-luc.md`: xóa mục PHỤ LỤC (A bảng vật tư, B sơ đồ nguyên lý, C mã nguồn); bỏ câu dẫn "xem Phụ lục" ở Mở đầu và Chương 2; `build_docx.py` bỏ đoạn chèn bảng vật tư và sơ đồ vào phụ lục; `01-cau-truc-tong-the.md` ghi đã bỏ. Build lại DOCX + PDF: 48 trang, trang cuối là Tài liệu tham khảo, không còn chữ "Phụ lục".
+- Rule: `D:\Personal-Skills\document-authoring\SKILL.md` mục 5 thêm "mặc định không làm Phụ lục".
+- Chưa làm: chưa commit.
+
+## 2026-12-03 16:00 — Báo cáo: độ rộng cột bảng, bỏ mục 2.11, logo nét hơn
+- Yêu cầu: cột đầu bảng quá rộng (Bảng 3.2, 3.3); bỏ mục bảng vật tư và dự toán chi phí; logo hơi mờ; căn bảng giữa.
+- `build_docx.py`: độ rộng cột theo nội dung (mũ 0,7, tổng 16 cm), cột ≤ 6 ký tự hẹp và căn giữa, bảng căn giữa trang, ô căn giữa dọc. Chương 2 bỏ mục 2.11 (BOM, chi phí), Kết luận chương thành 2.11; Mở đầu bỏ "lập bảng vật tư và dự toán chi phí".
+- Logo: mẫu bìa chỉ có ảnh 352×312 px. Tìm trên trang Khoa (tải mẫu "Hướng dẫn trình bày DATN KTĐ-ĐTVT" vào `D:\Downloads\qnu-logo\`) không có bản nét hơn. Dùng bản phóng 2 lần Lanczos + làm nét `figures/logo-khoa-ktcn-x2.png`; vẫn giới hạn bởi ảnh gốc.
+- Build lại DOCX + PDF: 47 trang; đã xem Bảng 3.2, 3.3, 4.1 và logo.
+- Rule: skill document-authoring thêm quy tắc độ rộng cột; `qnu-cover.md` ghi giới hạn độ phân giải logo.
+- Chưa làm: chưa commit.
+
+## 2026-12-03 16:10 — Bảng: thêm khoảng đệm trong ô
+- Yêu cầu: Bảng 2.1 bị sát. `build_docx.py` thêm lề trong ô cho mọi bảng (0,08 cm trên/dưới, 0,15 cm hai bên). Build lại DOCX + PDF: 48 trang; đã xem Bảng 2.1. Rule thêm vào skill document-authoring. Chưa commit.
+
+## 2026-12-03 16:20 — Bảng: căn giữa cột giá trị ngắn
+- Yêu cầu: cột "Vùng địa chỉ" (Bảng 3.2) căn giữa. `build_docx.py`: cột có mọi ô dữ liệu ≤ 10 ký tự được căn giữa (Vùng địa chỉ, Dòng, STT, Chân, Khung...). Build lại DOCX + PDF (48 trang), đã xem Bảng 3.2. Cập nhật rule trong skill. Chưa commit.

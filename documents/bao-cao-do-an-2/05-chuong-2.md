@@ -185,9 +185,9 @@ Sơ đồ nguyên lý được vẽ trên KiCad 10 (dự án `env-monitor`).
   - C14, C16: tụ đầu vào và đầu ra LM7805.
 - **Kiểm tra luật điện (ERC):** chạy bằng kicad-cli, kết quả 0 lỗi. Các chân không dùng đều được đánh dấu không kết nối.
 
-Các khối trên được trình bày riêng ở Hình 2.2 đến Hình 2.9 trong từng mục. Hình 2.10 là toàn bộ bản vẽ; bản khổ lớn hơn ở Phụ lục B.
+Các khối trên được trình bày riêng ở Hình 2.2 đến Hình 2.9 trong từng mục. Hình 2.10 là toàn bộ bản vẽ.
 
-*Hình 2.10. Sơ đồ nguyên lý toàn mạch (xuất từ KiCad; bản khổ lớn ở Phụ lục B).*
+*Hình 2.10. Sơ đồ nguyên lý toàn mạch (xuất từ KiCad).*
 
 ## 2.10. Thiết kế mạch in
 
@@ -226,13 +226,6 @@ Hình 2.13 là mạch in thực tế nhận từ nhà in, trước khi hàn linh
 
 *Hình 2.13. Mạch in thực tế, mặt trên, chưa hàn linh kiện.*
 
-## 2.11. Bảng vật tư và dự toán chi phí
+## 2.11. Kết luận chương
 
-Bảng vật tư đầy đủ gồm 42 chi tiết, xem Phụ lục. Giá tham khảo ngày 01/11/2026:
-
-- Linh kiện, tính theo lượng dùng trên một mạch: **217.140 đồng**.
-- In PCB: **120.000 đồng**.
-
-## 2.12. Kết luận chương
-
-Chương 2 đã trình bày thiết kế phần cứng gồm khối nguồn 12 V/5 V/3,3 V, khối AT89S52, khối cảm biến và hiển thị, khối chuyển mức TXS0108E cùng ESP32-C3, khối relay cách ly quang, sơ đồ nguyên lý, mạch in hai lớp đã đi dây và kiểm tra DRC, cùng dự toán chi phí. Chương 3 sẽ trình bày phần mềm điều khiển các khối phần cứng này.
+Chương 2 đã trình bày thiết kế phần cứng gồm khối nguồn 12 V/5 V/3,3 V, khối AT89S52, khối cảm biến và hiển thị, khối chuyển mức TXS0108E cùng ESP32-C3, khối relay cách ly quang, sơ đồ nguyên lý, mạch in hai lớp đã đi dây và kiểm tra DRC. Chương 3 sẽ trình bày phần mềm điều khiển các khối phần cứng này.

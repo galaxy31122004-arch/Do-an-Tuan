@@ -20,7 +20,7 @@ Trạng thái: **chờ duyệt** (bản đề xuất, chưa viết nội dung).
 | Chương 4. Thi công, kiểm thử và đánh giá | Chế tạo mạch, nạp chương trình, kịch bản kiểm thử, kết quả đo, đánh giá | trung bình | **Phụ thuộc số liệu đo thật** — chưa có |
 | Kết luận và hướng phát triển | Kết quả đạt được, hạn chế, hướng phát triển | ngắn | |
 | Tài liệu tham khảo | Datasheet, tài liệu Espressif/ThingsBoard | | |
-| Phụ lục | Sơ đồ nguyên lý đầy đủ, BOM, trích mã nguồn | | |
+| ~~Phụ lục~~ | Bỏ theo yêu cầu người dùng (2026-12-03) | | |
 
 ## Hình/bảng dự kiến
 - Lấy từ repo: sơ đồ nguyên lý (xuất PDF/PNG từ KiCad), ảnh 3D/layout PCB, BOM, bảng nối chân từ `hardware/wiring.md`, ảnh dashboard (xuất từ bản local).

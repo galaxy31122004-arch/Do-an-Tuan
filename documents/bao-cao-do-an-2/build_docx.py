@@ -3,6 +3,7 @@ import copy, re, pathlib, shutil
 import docx
 from docx.enum.section import WD_SECTION
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Cm, RGBColor
@@ -109,6 +110,9 @@ for tag in ('wp:extent', 'a:ext'):
 for r in list(logo.runs):
     if not r._r.findall('.//' + qn('w:drawing')) and not r.text.strip(): r._r.getparent().remove(r._r)
 logo.paragraph_format.space_before = Pt(4); logo.paragraph_format.space_after = Pt(24)
+# Template logo is only 352x312 px; use a 2x Lanczos + unsharp copy so print is less soft.
+blip = logo._p.findall('.//' + qn('a:blip'))[0]
+doc.part.related_parts[blip.get(qn('r:embed'))]._blob = (FIG / 'logo-khoa-ktcn-x2.png').read_bytes()
 title = next(p for p in doc.paragraphs if p.text.startswith('THIẾT KẾ HỆ THỐNG'))
 title.paragraph_format.space_after = Pt(12)
 cover_last = doc.paragraphs[-1]
@@ -181,6 +185,31 @@ def table(rows):
             c = t.cell(i, j); c.text = ''
             p = c.paragraphs[0]; p.paragraph_format.line_spacing = 1.15; p.paragraph_format.space_after = Pt(2)
             inline(p, r[j] if j < len(r) else '', 12, bold=i == 0)
+    # Column widths follow content (not equal split): weight = longest cell text, with a
+    # floor so short columns such as "Dòng"/"STT" stay narrow but fit their header word.
+    TEXT_W = 16.0  # cm, A4 minus 3 cm + 2 cm margins
+    def plain(s): return re.sub(r'[*`]', '', s)
+    longest = [max(len(plain(r[j])) if j < len(r) else 0 for r in cells) for j in range(n)]
+    # short-value columns (Dòng, STT, Chân, address ranges, frame letters): centred
+    short = [max((len(plain(r[j])) if j < len(r) else 0) for r in cells[1:]) <= 10 for j in range(n)]
+    longest = [max(5, min(L, 45)) for L in longest]
+    longest = [L ** 0.7 for L in longest]  # soften: medium columns not squeezed
+    widths = [TEXT_W * L / sum(longest) for L in longest]
+    widths = [max(w, 1.4) for w in widths]; k = TEXT_W / sum(widths); widths = [w * k for w in widths]
+    t.autofit = False
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    # Cell padding so text does not touch the borders: 0.08 cm top/bottom, 0.15 cm left/right.
+    mar = OxmlElement('w:tblCellMar')
+    for side, tw in (('top', 45), ('bottom', 45), ('left', 85), ('right', 85)):
+        e = OxmlElement(f'w:{side}'); e.set(qn('w:w'), str(tw)); e.set(qn('w:type'), 'dxa'); mar.append(e)
+    t._tbl.tblPr.append(mar)
+    for row in t.rows:
+        for j, cell in enumerate(row.cells):
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            if short[j]:
+                for par in cell.paragraphs: par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for row in t.rows:
+        for j, c in enumerate(row.cells): c.width = Cm(widths[j])
     tr = t.rows[0]._tr; trPr = tr.get_or_add_trPr(); h = OxmlElement('w:tblHeader'); h.set(qn('w:val'), 'true'); trPr.append(h)
     # Never leave the header row alone at the bottom of a page: rows never split, a short
     # table (<= 15 rows) stays on one page, a long one keeps its header with the next 2 rows.
@@ -244,28 +273,6 @@ for part in PARTS:
     if tbl: table(tbl)
     if part.startswith('08'):
         pass
-
-# ---- appendix content ----
-body = doc.element.body
-apps = [p for p in doc.paragraphs if p.text.startswith('(Bảng vật tư đầy đủ') or p.text.startswith('(Sơ đồ nguyên lý xuất')]
-bom = (D.parents[1] / 'hardware' / 'BOM.md').read_text(encoding='utf-8').splitlines()
-start = next(k for k, l in enumerate(bom) if l.startswith('| Ký hiệu'))
-rows = []
-for l in bom[start:]:
-    if not l.startswith('|'): break
-    rows.append(l)
-keep = []
-for r in rows:
-    c = [x.strip() for x in r.strip('|').split('|')]
-    if set(r.replace('|', '').strip()) <= set('-: '): continue
-    keep.append('| ' + ' | '.join([c[0], c[1], re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', c[2]), c[5]]) + ' |')
-mark = len(doc.paragraphs)
-table(keep)
-new = list(body)[-3:]  # table + spacer + sectPr? ensure we move table & spacer only
-tbl_el = [e for e in body if e.tag == qn('w:tbl')][-1]
-apps[0]._p.addnext(tbl_el); apps[0]._p.getparent().remove(apps[0]._p)
-pic = para('', align=WD_ALIGN_PARAGRAPH.CENTER, indent=False); pic.add_run().add_picture(str(FIG / 'so-do-nguyen-ly.png'), width=Cm(16))
-apps[1]._p.addnext(pic._p); apps[1]._p.getparent().remove(apps[1]._p)
 
 doc.save(str(OUT))
 print('saved', OUT)
