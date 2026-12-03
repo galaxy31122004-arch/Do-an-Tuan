@@ -378,3 +378,8 @@
 
 ## 2026-12-03 16:20 — Bảng: căn giữa cột giá trị ngắn
 - Yêu cầu: cột "Vùng địa chỉ" (Bảng 3.2) căn giữa. `build_docx.py`: cột có mọi ô dữ liệu ≤ 10 ký tự được căn giữa (Vùng địa chỉ, Dòng, STT, Chân, Khung...). Build lại DOCX + PDF (48 trang), đã xem Bảng 3.2. Cập nhật rule trong skill. Chưa commit.
+
+## 2026-12-03 16:40 — Merge main; duyệt báo cáo, giao v1.1.0
+- Merge: fast-forward `main` lên `0ba068d` và push (không ghi log lúc đó). Personal-Skills: commit `7daf254` (ve-luu-do, rule tài liệu, bìa QNU, WiFi), push lên origin/main.
+- Người dùng duyệt báo cáo hiện tại. Tạo `versions/documents/bao-cao-do-an-2/v1.1.0/` gồm `bao-cao-do-an-2_v1.1.0.docx` và `.pdf` (48 trang) chép từ `drafts/`. MINOR so với v1.0.0: sửa/bổ sung một phần nội dung (kết quả mạch thật, chương 3 hợp ngữ, bỏ phụ lục và mục chi phí, bìa, bảng).
+- Chưa làm: chưa commit.
