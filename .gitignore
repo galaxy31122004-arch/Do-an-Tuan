@@ -19,3 +19,5 @@ hardware/pcb/.history/
 *.lck
 *-backups/
 fp-info-cache
+# Danh sach lop (MSSV cua ca lop) - chi giu tren may
+documents/sources/thong-tin-sinh-vien/*.pdf

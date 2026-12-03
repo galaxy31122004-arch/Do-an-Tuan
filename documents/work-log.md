@@ -351,3 +351,6 @@
 - Yêu cầu: commit với push. Commit `64f76e4` trên `docs/lap-mach-that` (firmware v0.5.0 hợp ngữ, test mô phỏng, báo cáo, bìa, rule), push lên origin (03ded04..64f76e4, gồm cả `6655e85`, `2bd3179` trước đó chưa push).
 - Không đưa vào git: `documents/sources/thong-tin-sinh-vien/TKMTH_261116057201.pdf` (danh sách cả lớp, có mã SV của người khác); chỉ commit ghi chú .md. Đã kiểm tra không có `secrets.h`, `wifi_secrets.h` trong commit.
 - Dòng tiêu đề commit có ký tự BOM ở đầu (do file message ghi bằng PowerShell UTF-8); không sửa vì đã push.
+
+## 2026-12-03 15:10 — Bỏ qua danh sách lớp trong git
+- Người dùng chọn không đưa danh sách lớp lên GitHub. `.gitignore` thêm `documents/sources/thong-tin-sinh-vien/*.pdf`; file vẫn ở máy, ghi chú .md vẫn trong git.
