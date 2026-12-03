@@ -346,3 +346,8 @@
 
 ## 2026-12-03 14:50 — Bìa: giãn chữ "BÁO CÁO ĐỒ ÁN 2" khỏi logo
 - Yêu cầu: chữ báo cáo đồ án hơi sát logo. `build_docx.py`: khoảng sau logo 11 → 24 pt; khoảng trước khối thông tin 70 → 58 pt để giữ cân. Build lại DOCX + PDF (51 trang), đã xem ảnh bìa.
+
+## 2026-12-03 15:00 — Commit và push
+- Yêu cầu: commit với push. Commit `64f76e4` trên `docs/lap-mach-that` (firmware v0.5.0 hợp ngữ, test mô phỏng, báo cáo, bìa, rule), push lên origin (03ded04..64f76e4, gồm cả `6655e85`, `2bd3179` trước đó chưa push).
+- Không đưa vào git: `documents/sources/thong-tin-sinh-vien/TKMTH_261116057201.pdf` (danh sách cả lớp, có mã SV của người khác); chỉ commit ghi chú .md. Đã kiểm tra không có `secrets.h`, `wifi_secrets.h` trong commit.
+- Dòng tiêu đề commit có ký tự BOM ở đầu (do file message ghi bằng PowerShell UTF-8); không sửa vì đã push.
