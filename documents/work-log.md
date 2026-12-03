@@ -354,3 +354,7 @@
 
 ## 2026-12-03 15:10 — Bỏ qua danh sách lớp trong git
 - Người dùng chọn không đưa danh sách lớp lên GitHub. `.gitignore` thêm `documents/sources/thong-tin-sinh-vien/*.pdf`; file vẫn ở máy, ghi chú .md vẫn trong git.
+
+## 2026-12-03 15:15 — Merge docs/lap-mach-that vào main
+- Người dùng đồng ý merge. Fast-forward `main` 03ded04 → a5bab4a và push lên origin; nhánh và main trùng nhau.
+- Chưa làm: tag `v0.5.0`, GitHub Release kèm HEX, bản giao trong `versions/firmware/` (firmware chưa chạy trên mạch thật).
