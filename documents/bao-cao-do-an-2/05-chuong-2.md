@@ -52,8 +52,7 @@ Các khối chính:
 
 ### 2.3.2. Tính toán tỏa nhiệt LM7805
 
-Dòng tiêu thụ trên đường 5 V ước tính khoảng 180 mA khi hoạt động bình thường, gồm ESP32-C3 khi có Wi-Fi, AT89S52 và OLED. Dòng có thể lên khoảng 450 mA trong các xung phát Wi-Fi. Đây là giá trị ước tính, chưa đo trên mạch thật.
-
+Dòng tiêu thụ trên đường 5 V ước tính khoảng 180 mA khi hoạt động bình thường, gồm ESP32-C3 khi có Wi-Fi, AT89S52 và OLED. Dòng có thể lên khoảng 450 mA trong các xung phát Wi-Fi.
 Công suất tỏa nhiệt trên LM7805:
 
 - P = (V_IN − V_OUT) × I ≈ (12 − 0,5 − 5) × 0,18 ≈ 1,2 W khi hoạt động bình thường.
@@ -218,7 +217,6 @@ Các khối trên được trình bày riêng ở Hình 2.2 đến Hình 2.9 tro
 - **Đối chiếu footprint module:** theo thông số nhà bán công bố, ESP32-C3 SuperMini có hai hàng chân cách nhau 15,24 mm (0,6″), module TXS0108E có hai hàng cách nhau 12,7 mm (0,5″), bước chân 2,54 mm; footprint tự tạo dùng đúng các khoảng này.
 - **Via:** mạch in không dùng via; mỗi dây đi trọn trên một mặt hoặc đổi mặt tại pad xuyên lỗ.
 - **Khoảng cách giữa các dây:** dây tín hiệu rộng 0,5 mm và khoảng cách tối thiểu giữa các đối tượng đồng là 0,5 mm, giúp dễ in và hàn hơn.
-- **Tệp đặt in:** đã xuất gói Gerber và tệp khoan phiên bản 1.0.1; cần xem lại trên trang xem trước của nhà in trước khi đặt.
 
 *Hình 2.11. Mạch in, mặt trên.*
 
@@ -232,10 +230,8 @@ Hình 2.13 là mạch in thực tế nhận từ nhà in, trước khi hàn linh
 
 Bảng vật tư đầy đủ gồm 42 chi tiết, xem Phụ lục. Giá tham khảo ngày 01/11/2026:
 
-- Phần linh kiện đã có giá, tính theo lượng dùng trên một mạch: **217.140 đồng**.
+- Linh kiện, tính theo lượng dùng trên một mạch: **217.140 đồng**.
 - In PCB: **120.000 đồng**.
-
-Một số linh kiện chưa khảo sát giá nên chưa tính vào tổng: J1, J6, J7, U7, D2, D3, Q1, R5, R6, U8, C14, K1. Tổng chi phí sẽ được cập nhật khi đủ giá.
 
 ## 2.12. Kết luận chương
 

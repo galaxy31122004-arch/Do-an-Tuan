@@ -303,3 +303,46 @@
 - Yêu cầu: "commit đi".
 - Làm: commit `6655e85` trên nhánh `docs/lap-mach-that` (firmware v0.4.4, hình báo cáo, dashboard mượt hơn, tài liệu, ảnh nguồn). Đã kiểm tra chỉ có `secrets.example.h` (placeholder), không có secret thật.
 - Chưa làm: chưa push; v0.4.4 chưa kiểm tra trên mạch.
+
+## 2026-12-03 — Nạp lại ESP32 v0.4.4 cho Wi-Fi mới
+- Yêu cầu: nạp lại code vì đang dùng Wi-Fi khác.
+- Làm: `get-pc-wifi.ps1 -Save` (lấy mạng PC đang dùng, bản 2.4 GHz cùng SSID), `pull-wifi-from-board.ps1 -Port COM16`, `make-wifi-secrets.ps1` cho `firmware/v0.4.4/esp32` (4 mạng), `pio run -t upload` COM16: SUCCESS.
+- Kết quả: serial báo NVS cập nhật 4 mạng, kết nối được mạng mới; 2 lần HTTPS đầu lỗi -1 (vừa vào mạng), sau đó `Telemetry HTTP 200`, `UART errors=0`.
+- Chưa làm: chưa commit (chỉ đổi work log; `wifi_secrets.h` bị gitignore).
+
+## 2026-12-03 13:40 — Báo cáo bỏ câu ghi chú trạng thái; firmware AT89S52 v0.5.0 bằng hợp ngữ
+- Yêu cầu: bản xuất không ghi câu kiểu "chưa đo trên mạch thật", "sẽ bổ sung", "tệp đặt in phiên bản…", "chưa khảo sát giá"; bảng không để hàng tiêu đề lẻ cuối trang; chữ lưu đồ không tràn khung; AT89S52 viết bằng hợp ngữ (MCU 8051 IDE hoặc trình hợp dịch mã nguồn mở).
+- Rule: `D:\Personal-Skills\document-authoring\SKILL.md` thêm 3 quy tắc (không ghi trạng thái làm việc vào bản xuất; giữ bảng/tiêu đề bảng với dữ liệu; chữ trong hình phải nằm trong khung).
+- Báo cáo: bỏ các câu ghi chú ở mở đầu, chương 2, 4, kết luận; chương 3 viết lại phần AT89S52 cho hợp ngữ (Bảng 3.2 bộ nhớ, tổ chức chương trình, khung R, cờ bit 3); `build_docx.py` thêm cantSplit/keep-with-next cho bảng; lưu đồ 3.1, 3.2 vẽ lại bằng Graphviz (`figures/luu-do-*.dot`). Build `drafts/bao-cao-do-an-2.docx` + PDF, 51 trang. Chưa tạo phiên bản trong `versions/` (chờ duyệt).
+- Firmware `firmware/v0.5.0/` (chép v0.4.4): `at89s52/main.asm` (cú pháp ASM51), `build.py` chuyển cú pháp sang sdas8051 rồi hợp dịch/liên kết bằng SDCC: 2825/8192 byte. `tests/test_at89s52_asm_sim.py` (uCsim) PASS 6 kịch bản: khung M `$M,1,1793500000,335,650,7*7F`, relay bật 33,5 °C, giờ OLED, khung S/trang 2, DHT11 3 bộ xung, khung R. `check_artifacts.py` trỏ v0.5.0: PASS. ESP32 không đổi so với v0.4.4. README firmware, AGENTS.md cập nhật.
+- Chưa làm: chưa mở thử `main.asm` trong MCU 8051 IDE (máy chưa cài); chưa nạp chip, chưa chạy v0.5.0 trên mạch thật; chưa commit.
+
+## 2026-12-03 13:30 — Build lại HEX v0.5.0; tải MCU 8051 IDE
+- Yêu cầu: tải và build lại file hex.
+- Tải `mcu8051ide-1.4.9-setup.exe` (Inno Setup, 7 840 331 byte, không ký số, SHA-256 5F5A9059…EFD8) từ SourceForge vào `D:\Downloads\mcu8051ide\`. Cài im lặng không có quyền admin: thoát mã 2; chạy với quyền admin bị chặn trong phiên. Chưa cài.
+- Build lại bằng `firmware/v0.5.0/at89s52/build.ps1` (sdas8051 + sdld): `release/environment-monitor.hex` 2825/8192 byte, SHA-256 7FC45B59…0113. `check_artifacts.py` PASS; `test_at89s52_asm_sim.py` PASS 6 kịch bản.
+- Chưa làm: chưa nạp chip; chưa build bằng MCU 8051 IDE.
+
+## 2026-12-03 14:00 — Bố trí lại bìa báo cáo
+- Yêu cầu: bìa bố trí chưa đẹp; chân bìa thiếu "Gia Lai" và năm.
+- `build_docx.py`: chân bìa "Gia Lai, 2026"; khối thông tin hạ thấp, nhãn và giá trị thẳng cột (tab 8 cm), mỗi sinh viên một dòng, bỏ dòng MSSV trống, "TS. Nguyễn Đỗ Dũng"; tên đề tài ngắt dòng sau "ĐỘ ẨM". Build lại DOCX + PDF (51 trang), đã xem ảnh bìa.
+- Skill: thêm mục bố trí bìa vào `D:\Personal-Skills\document-authoring\references\qnu-cover.md`.
+- Chưa làm: MSSV chưa có nên chưa ghi; chưa tạo phiên bản trong `versions/`.
+
+## 2026-12-03 14:10 — Thêm MSSV vào bìa
+- Yêu cầu: bìa thiếu MSSV; người dùng gửi danh sách lớp `TKMTH_261116057201.pdf`.
+- Lưu nguồn vào `documents/sources/thong-tin-sinh-vien/` kèm ghi chú .md. Bìa: "Phạm Thanh Tuấn – 4651180064", "Nguyễn Quốc Sinh – 4651180021" (`build_docx.py`). Build lại DOCX + PDF (51 trang), đã xem ảnh bìa.
+- Chưa làm: chưa tạo phiên bản trong `versions/`; chưa commit.
+
+## 2026-12-03 14:20 — Bìa: MSSV thành dòng riêng
+- Người dùng chọn kiểu "cột MSSV riêng": dòng "MSSV:" dưới tên, hai mã thẳng cột theo thứ tự tên. Sửa `build_docx.py`, build lại DOCX + PDF.
+
+## 2026-12-03 14:30 — Bìa: logo to hơn
+- Yêu cầu: chỉnh logo to hơn. `build_docx.py` phóng logo từ 4,8 cm lên 6,2 cm (giữ tỷ lệ), khoảng cách trước khối thông tin 70 → 40 pt để bố cục vẫn cân. Build lại DOCX + PDF (51 trang), đã xem ảnh bìa.
+
+## 2026-12-03 14:40 — Bìa: MSSV về kiểu cũ, căn logo
+- Yêu cầu: để MSSV như cũ; logo căn chính giữa.
+- `build_docx.py`: MSSV lại cùng dòng với tên ("Phạm Thanh Tuấn – 4651180064", "Nguyễn Quốc Sinh – 4651180021"). Đo trên PDF: tâm logo 311,9 pt, tâm khung 311,8 pt (đã giữa theo chiều ngang); chỉnh khoảng trên/dưới logo (4 pt / 11 pt) cho cân. Build lại DOCX + PDF (51 trang).
+
+## 2026-12-03 14:50 — Bìa: giãn chữ "BÁO CÁO ĐỒ ÁN 2" khỏi logo
+- Yêu cầu: chữ báo cáo đồ án hơi sát logo. `build_docx.py`: khoảng sau logo 11 → 24 pt; khoảng trước khối thông tin 70 → 58 pt để giữ cân. Build lại DOCX + PDF (51 trang), đã xem ảnh bìa.

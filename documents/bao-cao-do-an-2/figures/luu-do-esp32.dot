@@ -1,0 +1,21 @@
+// Lưu đồ firmware ESP32-C3 (firmware/v0.5.0/esp32/src/main.cpp: setup, loop, tác vụ host-uart, relay-cmd)
+digraph LuuDoESP32 {
+    graph [rankdir=TB, nodesep=0.45, ranksep=0.32, fontname="Times New Roman,", fontsize=12, bgcolor=white];
+    node  [shape=box, fontname="Times New Roman,", fontsize=12, margin="0.18,0.08"];
+    edge  [fontname="Times New Roman,", fontsize=11, arrowsize=0.7];
+
+    bat_dau  [label="Bắt đầu", style=rounded];
+    oe       [label="OE = thấp; UART1 9600 (RX GPIO3, TX GPIO4)"];
+    wifi     [label="Chờ 100 ms → OE = cao\nKết nối Wi-Fi đã lưu; cấu hình NTP"];
+    task     [label="Tạo tác vụ host-uart: nhận khung M (kiểm CRC) → hàng đợi;\ngửi khung S, T mỗi giây và khung R\nTạo tác vụ relay-cmd: đọc lệnh relay trên ThingsBoard"];
+    a_in     [label="A", shape=circle, fixedsize=true, width=0.35];
+    dk       [label="Wi-Fi, giờ hợp lệ\nvà có bản ghi mới (≤ 6 s)?", shape=diamond];
+    post     [label="HTTPS POST telemetry\nCập nhật trạng thái cloud"];
+    lai      [label="Duy trì Wi-Fi: mất mạng thì tự kết nối lại\nChờ 10 ms"];
+    a_out    [label="A", shape=circle, fixedsize=true, width=0.35];
+
+    bat_dau -> oe -> wifi -> task -> a_in -> dk;
+    dk -> post [xlabel="Có "];
+    dk -> lai  [xlabel="Không "];
+    post -> lai -> a_out;
+}

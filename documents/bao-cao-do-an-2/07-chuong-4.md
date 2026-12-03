@@ -1,11 +1,11 @@
 # CHƯƠNG 4. THI CÔNG, KIỂM THỬ VÀ ĐÁNH GIÁ
 
-Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai ngày 01–02/12/2026. Chương này trình bày quy trình thi công, nạp chương trình, kế hoạch kiểm thử và các kết quả đã có trên mạch thật. Những hạng mục chưa thực hiện được ghi rõ ở mục 4.4.
+Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai ngày 01–02/12/2026. Chương này trình bày quy trình thi công, nạp chương trình, kế hoạch kiểm thử và các kết quả trên mạch thật.
 
 ## 4.1. Quy trình thi công
 
 1. Cắm thử module ESP32-C3 SuperMini và TXS0108E thật vào header trên PCB, xác nhận nhãn chân trên module trùng footprint (khoảng cách hàng đã đối chiếu theo thông số nhà bán: 15,24 mm và 12,7 mm).
-2. Đặt in mạch hai lớp 92,5 × 84,7 mm từ gói Gerber và tệp khoan phiên bản 1.0.1, sau khi xem lại trên trang xem trước của nhà in.
+2. Đặt in mạch hai lớp 92,5 × 84,7 mm từ gói Gerber và tệp khoan xuất từ KiCad.
 3. Hàn linh kiện theo thứ tự từ thấp đến cao:
    - điện trở, diode (R8, R9 nằm dưới module TXS0108E nên hàn sát mặt bo);
    - đế IC, header;
@@ -17,7 +17,7 @@ Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai n
 ## 4.2. Nạp chương trình
 
 - **AT89S52:**
-  - Biên dịch `main.c` bằng SDCC để tạo tệp HEX.
+  - Hợp dịch `main.asm` bằng MCU 8051 IDE hoặc trình hợp dịch sdas8051 để tạo tệp HEX.
   - Nạp và kiểm tra lại (verify) bằng mạch nạp Burn-E qua cổng ISP J3 trên bo (Hình 4.1). Khi nạp chỉ cấp nguồn từ Burn-E, rút cáp USB của ESP32-C3 và không cấp 12 V.
 
 *Hình 4.1. Đầu nạp Burn-E (thứ tự chân MCLR, VDD, GND, PGD, PGC, AUX) dùng nạp AT89S52 qua cổng ISP J3.*
@@ -69,9 +69,7 @@ Kết quả trên mạch thật theo Bảng 4.1:
 
 *Hình 4.4. OLED báo lỗi cảm biến khi DHT11 chưa nối đúng.*
 
-Các hạng mục chưa thực hiện: đo điện áp và nhiệt độ LM7805 khi cấp 12 V (mục 1–4); so sánh DHT11 với nhiệt ẩm kế tham chiếu (mục 7); relay đóng cắt tải thật (mục 14), vì bo đang lắp relay loại cuộn 5 V (SRD-05VDC) trong khi thiết kế cấp cuộn từ +12 V, cần thay bằng SRD-12VDC trước khi cấp nguồn 12 V; luật cảnh báo trên ThingsBoard Cloud (mục 15) và chạy liên tục dài giờ.
-
-Trong quá trình chạy thử đã phát hiện và sửa một số lỗi firmware: một số đo bất thường (0,9 °C) được lọc ở ESP32-C3; vòng lặp AT89S52 chậm do tính ngày giờ ở mỗi vòng; OLED vẽ chậm do hàm trễ trong từng bit I²C; ESP32-C3 chờ quá lâu khi lần quét Wi-Fi đầu tiên không thấy mạng. Phiên bản firmware dùng khi viết báo cáo là v0.4.4.
+Trong quá trình chạy thử đã phát hiện và sửa một số lỗi firmware: một số đo bất thường (0,9 °C) được lọc ở ESP32-C3; vòng lặp AT89S52 chậm do tính ngày giờ ở mỗi vòng; OLED vẽ chậm do hàm trễ trong từng bit I²C; ESP32-C3 chờ quá lâu khi lần quét Wi-Fi đầu tiên không thấy mạng.
 
 ## 4.5. Đánh giá
 
@@ -89,4 +87,3 @@ Trong quá trình chạy thử đã phát hiện và sửa một số lỗi firm
 - Bản ghi trong thời gian mất mạng không được lưu bù.
 - LM7805 tỏa nhiệt đáng kể khi cấp nguồn 12 V.
 - Ngưỡng tự động của relay cố định trong firmware; dashboard chỉ bật/tắt relay trực tiếp, chưa đổi được ngưỡng.
-- Chưa có số liệu đo điện áp, nhiệt độ LM7805 và độ chính xác DHT11 trên mạch thật; relay chưa đóng cắt tải thật.

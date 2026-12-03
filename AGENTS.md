@@ -49,7 +49,7 @@ Giữ env build cho mỗi phiên bản cũ còn biên dịch được (tên env 
 AGENTS.md                         Quy tắc chung
 .agents/skills/                   Skill local bản gốc
 .claude/skills/                   File dẫn hướng skill cho Claude
-firmware/v<X.Y.Z>/at89s52/        Firmware AT89S52 (main.c); bản mới nhất v0.4.4, bảng ở firmware/README.md
+firmware/v<X.Y.Z>/at89s52/        Firmware AT89S52 (hợp ngữ main.asm từ v0.5.0; trước đó main.c); bản mới nhất v0.5.0, bảng ở firmware/README.md
 firmware/v<X.Y.Z>/esp32/          Firmware ESP32-C3 (PlatformIO)
 dashboard/                        Dashboard ThingsBoard và bản local
 hardware/                         BOM, bảng giá, generate.py
@@ -98,5 +98,5 @@ Firmware dùng WiFi trong workspace này theo skill `esp32-wifi-provisioning` (`
 - Trước mỗi lần nạp (board đã cắm): đọc mạng đã nhập trên board → sinh lại file mạng → build → upload:
   - `powershell -ExecutionPolicy Bypass -File D:\Personal-Skills\esp32-wifi-provisioning\scripts\pull-wifi-from-board.ps1 -Port COM<n>`
   - `powershell -ExecutionPolicy Bypass -File D:\Personal-Skills\esp32-wifi-provisioning\scripts\make-wifi-secrets.ps1 -Project <thư mục có platformio.ini>`
-- Dự án đã bật WiFi: `firmware/v0.2.0/esp32`, `firmware/v0.3.0/esp32`, `firmware/v0.4.0/esp32`, `firmware/v0.4.1/esp32`, `firmware/v0.4.2/esp32`, `firmware/v0.4.3/esp32`, `firmware/v0.4.4/esp32` <!-- wifi-projects -->
+- Dự án đã bật WiFi: `firmware/v0.2.0/esp32`, `firmware/v0.3.0/esp32`, `firmware/v0.4.0/esp32`, `firmware/v0.4.1/esp32`, `firmware/v0.4.2/esp32`, `firmware/v0.4.3/esp32`, `firmware/v0.4.4/esp32`, `firmware/v0.5.0/esp32` <!-- wifi-projects -->
 <!-- /esp32-wifi-provisioning -->

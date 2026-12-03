@@ -27,7 +27,7 @@ FIGS = {  # caption prefix -> (image, caption, width cm)
     'Hình 2.11': ('pcb-top.png', 'Hình 2.11. Mạch in hai lớp, mặt trên (dựng 3D từ KiCad)', 14),
     'Hình 2.12': ('pcb-3d.png', 'Hình 2.12. Mạch in nhìn nghiêng (dựng 3D từ KiCad)', 15),
     'Hình 2.13': ('thuc-te-pcb-tran.jpg', 'Hình 2.13. Mạch in thực tế, mặt trên, chưa hàn linh kiện', 12),
-    'Hình 3.1': ('luu-do-at89s52.png', 'Hình 3.1. Lưu đồ vòng lặp chính firmware AT89S52', 11),
+    'Hình 3.1': ('luu-do-at89s52.png', 'Hình 3.1. Lưu đồ vòng lặp chính firmware AT89S52', 9.5),
     'Hình 3.2': ('luu-do-esp32.png', 'Hình 3.2. Lưu đồ firmware ESP32-C3', 11),
     'Hình 3.3': ('dashboard-that.png', 'Hình 3.3. Giao diện dashboard ThingsBoard Cloud với dữ liệu thật từ mạch (ngày 02/12/2026)', 16),
     'Hình 4.1': ('thuc-te-dau-nap-burn-e.jpg', 'Hình 4.1. Đầu nạp Burn-E (thứ tự chân MCLR, VDD, GND, PGD, PGC, AUX) dùng nạp AT89S52 qua cổng ISP J3', 7),
@@ -67,7 +67,7 @@ for name, size, align in [('Heading 1', 14, WD_ALIGN_PARAGRAPH.CENTER), ('Headin
 
 # ---- cover ----
 rep = {'[LOẠI TÀI LIỆU]': 'BÁO CÁO ĐỒ ÁN 2',
-       '[TÊN/CHỦ ĐỀ]': 'THIẾT KẾ HỆ THỐNG GIÁM SÁT NHIỆT ĐỘ, ĐỘ ẨM SỬ DỤNG AT89S52, ESP32-C3 VÀ NỀN TẢNG IoT',
+       '[TÊN/CHỦ ĐỀ]': 'THIẾT KẾ HỆ THỐNG GIÁM SÁT NHIỆT ĐỘ, ĐỘ ẨM\nSỬ DỤNG AT89S52, ESP32-C3 VÀ NỀN TẢNG IoT',
        '[HỌ VÀ TÊN]': 'Phạm Thanh Tuấn, Nguyễn Quốc Sinh', '[MÃ SỐ]': '',
        '[LỚP]': 'Kỹ thuật điện tử - viễn thông K46', '[GIẢNG VIÊN HƯỚNG DẪN]': 'TS Nguyễn Đỗ Dũng'}
 for p in list(doc.paragraphs):
@@ -77,7 +77,40 @@ for p in list(doc.paragraphs):
         for a, b in rep.items():
             if a in r.text: r.text = r.text.replace(a, b)
 for p in doc.sections[0].first_page_footer.paragraphs:
-    for r in p.runs: r.text = r.text.replace('[ĐỊA DANH, NĂM]', '')
+    for r in p.runs:
+        if '[ĐỊA DANH, NĂM]' in r.text:
+            r.text = r.text.replace('[ĐỊA DANH, NĂM]', 'Gia Lai, 2026'); set_font(r, 13, True)
+
+# Info block: label column + value column on one tab stop, all lines the same style,
+# set lower on the page; empty MSSV line dropped.
+info = [p for p in doc.paragraphs if p.text.startswith(('Sinh viên thực hiện', 'MSSV', 'Lớp:', 'Giảng viên hướng dẫn'))]
+anchor = info[0]._p
+for p in info[1:]: p._p.getparent().remove(p._p)
+INFO = [('Giảng viên hướng dẫn:', 'TS. Nguyễn Đỗ Dũng'), ('Sinh viên thực hiện:', 'Phạm Thanh Tuấn – 4651180064'),
+        ('', 'Nguyễn Quốc Sinh – 4651180021'), ('Lớp:', 'Kỹ thuật điện tử - viễn thông K46')]
+prev = anchor
+for k, (lab, val) in enumerate(INFO):
+    el = copy.deepcopy(anchor); prev.addnext(el); prev = el
+    p = docx.text.paragraph.Paragraph(el, info[0]._parent)
+    for r in list(p.runs): r._element.getparent().remove(r._element)
+    pf = p.paragraph_format; pf.left_indent = Cm(2.2); pf.first_line_indent = Cm(0)
+    pf.space_before = Pt(58 if k == 0 else 0); pf.space_after = Pt(6); pf.line_spacing = 1.15
+    pf.tab_stops.add_tab_stop(Cm(8.0))
+    r = p.add_run(f'{lab}\t{val}'); set_font(r, 13, True)
+anchor.getparent().remove(anchor)
+# Larger faculty logo (template 4.8 cm wide -> 6.2 cm), aspect ratio kept.
+LOGO_SCALE = 6.2 / 4.8
+logo = next(p for p in doc.paragraphs[:8] if p._p.findall('.//' + qn('wp:inline')))
+for tag in ('wp:extent', 'a:ext'):
+    for e in logo._p.iter(qn(tag)):
+        e.set('cx', str(round(int(e.get('cx')) * LOGO_SCALE))); e.set('cy', str(round(int(e.get('cy')) * LOGO_SCALE)))
+# Centre the logo exactly: drop text runs (a trailing space shifted it ~1.6 pt left) and
+# balance the gaps above (stars line) and below (document type).
+for r in list(logo.runs):
+    if not r._r.findall('.//' + qn('w:drawing')) and not r.text.strip(): r._r.getparent().remove(r._r)
+logo.paragraph_format.space_before = Pt(4); logo.paragraph_format.space_after = Pt(24)
+title = next(p for p in doc.paragraphs if p.text.startswith('THIẾT KẾ HỆ THỐNG'))
+title.paragraph_format.space_after = Pt(12)
 cover_last = doc.paragraphs[-1]
 cover_last.add_run().add_break(WD_BREAK.PAGE)
 
@@ -149,6 +182,14 @@ def table(rows):
             p = c.paragraphs[0]; p.paragraph_format.line_spacing = 1.15; p.paragraph_format.space_after = Pt(2)
             inline(p, r[j] if j < len(r) else '', 12, bold=i == 0)
     tr = t.rows[0]._tr; trPr = tr.get_or_add_trPr(); h = OxmlElement('w:tblHeader'); h.set(qn('w:val'), 'true'); trPr.append(h)
+    # Never leave the header row alone at the bottom of a page: rows never split, a short
+    # table (<= 15 rows) stays on one page, a long one keeps its header with the next 2 rows.
+    keep = len(cells) - 1 if len(cells) <= 15 else 3
+    for i, row in enumerate(t.rows):
+        cs = OxmlElement('w:cantSplit'); row._tr.get_or_add_trPr().append(cs)
+        if i < keep:
+            for c in row.cells:
+                for p in c.paragraphs: p.paragraph_format.keep_with_next = True
     para('', indent=False).paragraph_format.space_after = Pt(2)
 
 

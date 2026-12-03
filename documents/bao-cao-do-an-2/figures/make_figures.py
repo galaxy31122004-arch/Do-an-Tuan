@@ -53,35 +53,31 @@ arrow(ax, (17.6, 3.8), (14.3, 4.2)); ax.text(15.2, 3.4, 'OE (GPIO10)', fontsize=
 fig.savefig(D / 'so-do-khoi.png', dpi=200, bbox_inches='tight'); plt.close(fig)
 
 
-def flow(name, steps, h=1.0):
-    n = len(steps)
-    fig, ax = plt.subplots(figsize=(6.5, 0.95 * n + 0.6)); ax.set_xlim(0, 10); ax.set_ylim(0, 1.5 * n); ax.axis('off')
-    y = 1.5 * n - 1.25
-    for i, (kind, text) in enumerate(steps):
-        w = 6.4 if kind != 'diamond' else 7
-        box(ax, 5 - w / 2, y, w, h, text, kind)
-        if i < n - 1:
-            arrow(ax, (5, y), (5, y - 0.5))
-        y -= 1.5
+def flow(name, steps, gap=0.55):
+    """Vertical flowchart; every box is sized from its measured text so no text leaves its shape."""
+    W = 12  # data units across; 1 unit = 0.6 inch
+    fig, ax = plt.subplots(figsize=(W * 0.6, 8)); ax.set_xlim(0, W); ax.axis('off')
+    fig.canvas.draw(); r = fig.canvas.get_renderer()
+    sizes = []
+    for kind, text in steps:  # measure each label in data units
+        t = ax.text(0, 0, text, fontsize=11, ha='center', va='center'); bb = t.get_window_extent(r); t.remove()
+        tw = bb.width / fig.dpi / 0.6; th = bb.height / fig.dpi / 0.6
+        if kind == 'diamond': w, h = 2 * tw + 0.8, 2 * th + 0.6  # text fits inside the inner rhombus
+        else: w, h = tw + 0.9, th + 0.55
+        sizes.append((max(w, 3.0), max(h, 0.8)))
+    total = sum(h for _, h in sizes) + gap * (len(steps) - 1)
+    width = max(max(w for w, _ in sizes) + 0.4, W)
+    fig.set_size_inches(width * 0.6, total * 0.6 + 0.3); ax.set_xlim(0, width); ax.set_ylim(0, total)
+    cx = width / 2; y = total
+    for i, ((kind, text), (w, h)) in enumerate(zip(steps, sizes)):
+        y -= h
+        box(ax, cx - w / 2, y, w, h, text, kind)
+        if i < len(steps) - 1:
+            arrow(ax, (cx, y), (cx, y - gap))
+        y -= gap
     fig.savefig(D / name, dpi=200, bbox_inches='tight'); plt.close(fig)
 
 
-flow('luu-do-at89s52.png', [
-    ('round', 'Bắt đầu'),
-    ('square', 'P1, P2, P3 = mức cao (relay tắt)\nCấu hình UART 9600, Timer0, ngắt; khởi tạo OLED'),
-    ('square', 'Xử lý khung S/T đã nhận; cập nhật đồng hồ'),
-    ('square', 'Đọc nút SW1, chống dội 50 ms → đổi trang'),
-    ('diamond', 'Đủ chu kỳ 2 s (tick = 0)?'),
-    ('square', 'Đọc DHT11 → cập nhật relay (≥ 32 °C bật, ≤ 30 °C tắt,\nlỗi cảm biến: tắt) → gửi khung M'),
-    ('square', 'Vẽ lại OLED nếu có thay đổi; trễ 10 ms; quay lại'),
-])
-flow('luu-do-esp32.png', [
-    ('round', 'Bắt đầu'),
-    ('square', 'OE = thấp; UART1 9600 (RX GPIO3, TX GPIO4)'),
-    ('square', 'Chờ 100 ms → OE = cao; kết nối Wi-Fi đã lưu; cấu hình NTP'),
-    ('square', 'Tác vụ host-uart: nhận khung M (kiểm CRC) → hàng đợi;\ngửi khung S mỗi 1 s và khung T'),
-    ('diamond', 'Wi-Fi + giờ hợp lệ + đủ 10 s?'),
-    ('square', 'Lấy bản ghi mới (≤ 6 s) → HTTPS POST telemetry'),
-    ('square', 'Cập nhật trạng thái cloud; mất Wi-Fi: tự kết nối lại'),
-])
+# Hai luu do (luu-do-at89s52.png, luu-do-esp32.png) ve bang Graphviz tu file .dot cung thu muc
+# (skill ve-luu-do: render.ps1 -Dot <file>.dot -Format png -Dpi 220), khong ve o day.
 print('figures ok')

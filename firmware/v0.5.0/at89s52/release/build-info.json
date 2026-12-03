@@ -1,0 +1,16 @@
+{
+  "target": "AT89S52 DIP40, 11.0592 MHz, classic 12T, no external RAM",
+  "language": "8051 assembly (ASM51 syntax)",
+  "assembler": "sdas8051",
+  "assembler_sha256": "2c5a54b44906edaaf21a85da7cf75bed9ef938696f47410d71212e25591ccd72",
+  "linker_sha256": "c43e4ee7e9fb56cd22ffcd0f6402b41a294236d3cba341e8faa6140aeeb2b786",
+  "code_end": 2825,
+  "code_size": 8192,
+  "source_hash_format": "UTF-8 file bytes, CRLF normalized to LF",
+  "source_sha256": {
+    "firmware/v0.5.0/at89s52/main.asm": "658a9997748b9edfdef953db1e4c1300ca1c0f1f2ef2e277cda1a566bb248d6e",
+    "firmware/v0.5.0/at89s52/build.py": "195526648fd43089e1e53fc6b86984a4805f205a04170b08cf48235d3ce8faf2"
+  },
+  "hex_sha256": "7fc45b593a5dbc628d2140c041b0fa12e054d18c214a27112c4bf3fafb200113",
+  "hardware_verify": "Not performed; user will Verify with Burn-E"
+}

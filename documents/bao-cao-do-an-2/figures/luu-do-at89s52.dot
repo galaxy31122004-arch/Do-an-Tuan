@@ -1,0 +1,34 @@
+// Lưu đồ vòng lặp chính firmware AT89S52 v0.5.0 (firmware/v0.5.0/at89s52/main.asm: MAIN, LOOP)
+digraph LuuDoAT89S52 {
+    graph [rankdir=TB, nodesep=0.45, ranksep=0.32, fontname="Times New Roman,", fontsize=12, bgcolor=white];
+    node  [shape=box, fontname="Times New Roman,", fontsize=12, margin="0.18,0.08"];
+    edge  [fontname="Times New Roman,", fontsize=11, arrowsize=0.7];
+
+    bat_dau  [label="Bắt đầu", style=rounded];
+    khoi_tao [label="Xóa RAM, SP = AFh; P1, P2, P3 = FFh (relay tắt)\nUART 9600 (Timer1), Timer0 16 bit, bật ngắt\nChờ 100 ms, khởi tạo OLED"];
+    a_in     [label="A", shape=circle, fixedsize=true, width=0.35];
+    control  [label="CONTROL: xử lý khung S / T / R đã nhận\n(kiểm tra CRC)"];
+    clock    [label="Cập nhật tuổi đồng hồ và tuổi khung S\n(quá 6 s: Wi-Fi, cloud = mất; relay về tự động)"];
+    nut      [label="Đọc nút SW1, chống dội 50 ms → đổi trang"];
+    tick0    [label="TICK = 0?\n(mỗi 2 s)", shape=diamond];
+    dht      [label="Đọc DHT11, kiểm tra tổng và giới hạn\n≥ 32,0 °C: bật; ≤ 30,0 °C: tắt; lỗi: tắt"];
+    relay    [label="Áp trạng thái relay: lệnh web hoặc tự động\nP1.0 = 0 khi bật"];
+    tick0b   [label="TICK = 0?", shape=diamond];
+    gui      [label="Tăng số thứ tự, gửi khung M có CRC\nyêu cầu vẽ lại màn hình"];
+    gio      [label="Có khung T mới?\n(trang 0, giờ hợp lệ)", shape=diamond];
+    ve_gio   [label="Vẽ lại dòng ngày giờ UTC+7"];
+    ve       [label="Vẽ lại màn hình nếu có thay đổi"];
+    cho      [label="Chờ 10 ms; TICK = (TICK + 1) mod 200"];
+    a_out    [label="A", shape=circle, fixedsize=true, width=0.35];
+
+    bat_dau -> khoi_tao -> a_in -> control -> clock -> nut -> tick0;
+    tick0 -> dht   [xlabel="Có "];
+    tick0 -> relay [xlabel="Không "];
+    dht -> relay -> tick0b;
+    tick0b -> gui [xlabel="Có "];
+    tick0b -> gio [xlabel="Không "];
+    gio -> ve_gio [xlabel="Có "];
+    gio -> ve     [xlabel="Không "];
+    gui -> ve; ve_gio -> ve;
+    ve -> cho -> a_out;
+}

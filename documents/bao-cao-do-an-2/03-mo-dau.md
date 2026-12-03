@@ -25,13 +25,11 @@ Xuất phát từ nhu cầu trên, nhóm chọn đề tài **“Thiết kế h�
   + Một thiết bị đo và một tài khoản chủ thiết bị trên nền tảng IoT.
   + Cảnh báo ngưỡng thực hiện trên nền tảng/web; relay điều khiển tại chỗ theo ngưỡng cố định trong firmware.
   + Khi mất mạng, hệ thống vẫn đo, hiển thị và điều khiển relay; phiên bản này không lưu bù dữ liệu trong thời gian mất kết nối.
-  + Báo cáo trình bày thiết kế và kế hoạch kiểm thử; kết quả đo trên mạch thật sẽ được bổ sung sau khi chế tạo.
-
 ## 4. Phương pháp nghiên cứu
 
 - Nghiên cứu tài liệu: datasheet linh kiện, tài liệu kỹ thuật của Espressif và ThingsBoard.
 - Thiết kế phần cứng trên KiCad 10: sơ đồ nguyên lý, kiểm tra luật điện (ERC), bố trí mạch in.
-- Lập trình nhúng: AT89S52 bằng ngôn ngữ C với trình biên dịch SDCC; ESP32-C3 bằng Arduino framework trên PlatformIO.
+- Lập trình nhúng: AT89S52 bằng hợp ngữ 8051; ESP32-C3 bằng Arduino framework trên PlatformIO.
 - Kiểm thử phần mềm tự động (kiểm tra giao thức, tệp HEX, cấu hình dashboard) và kiểm thử tích hợp trên mạch thật.
 
 ## 5. Bố cục báo cáo

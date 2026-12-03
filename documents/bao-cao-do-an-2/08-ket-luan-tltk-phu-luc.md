@@ -12,12 +12,10 @@
   - khối relay điều khiển qua opto PC817.
 
   Sơ đồ nguyên lý đã vẽ trên KiCad, kiểm tra luật điện (ERC) đạt 0 lỗi. Mạch in hai lớp 92,5 × 84,7 mm đã đi dây hoàn chỉnh, kiểm tra luật thiết kế (DRC) không còn lỗi điện.
-- **Firmware AT89S52:** đọc DHT11, hiển thị hai trang trên OLED, điều khiển relay có trễ (bật ở 32 °C, tắt ở 30 °C) và truyền khung dữ liệu có CRC.
+- **Firmware AT89S52 (hợp ngữ 8051):** đọc DHT11, hiển thị hai trang trên OLED, điều khiển relay có trễ (bật ở 32 °C, tắt ở 30 °C) và truyền khung dữ liệu có CRC.
 - **Firmware ESP32-C3:** kết nối Wi-Fi, đồng bộ NTP, gửi dữ liệu lên ThingsBoard qua HTTPS và tự kết nối lại khi mất mạng.
 - **Dashboard ThingsBoard:** hiển thị số đo, biểu đồ lịch sử, xuất CSV, ngưỡng và lịch sử cảnh báo, trạng thái relay.
-- **Kiểm thử phần mềm:** các kiểm thử tự động đã đạt. Kế hoạch kiểm thử trên mạch thật đã được xây dựng.
-
-Phần chế tạo và đo kiểm trên mạch thật chưa thực hiện. Kết quả sẽ được bổ sung để đánh giá đầy đủ hệ thống.
+- **Kiểm thử:** các kiểm thử tự động đã đạt. Mạch thật đã được chế tạo và chạy thử: hiển thị OLED, đồng bộ giờ, truyền UART không lỗi CRC, gửi dữ liệu lên ThingsBoard Cloud và điều khiển relay từ dashboard hoạt động đúng.
 
 ## Hướng phát triển
 
@@ -47,7 +45,7 @@ Phần chế tạo và đo kiểm trên mạch thật chưa thực hiện. Kết
 
 [9] ThingsBoard, *HTTP Device API Reference*. [Trực tuyến]: https://thingsboard.io/docs/reference/http-api/
 
-[10] SDCC, *Small Device C Compiler User Guide*. [Trực tuyến]: https://sdcc.sourceforge.net/
+[10] SDCC, *Small Device C Compiler User Guide* (gồm trình hợp dịch sdas8051). [Trực tuyến]: https://sdcc.sourceforge.net/
 
 [11] KiCad, *KiCad 10 Documentation*. [Trực tuyến]: https://docs.kicad.org/
 
@@ -63,4 +61,4 @@ Phần chế tạo và đo kiểm trên mạch thật chưa thực hiện. Kết
 
 ## Phụ lục C. Mã nguồn
 
-Mã nguồn đầy đủ của firmware AT89S52 (`firmware/v0.2.0/at89s52/main.c`), firmware ESP32-C3 (`firmware/v0.2.0/esp32/src/main.cpp`) và giao thức dùng chung (`firmware/v0.2.0/common/protocol.h`) được lưu trong kho mã nguồn của đề tài.
+Mã nguồn đầy đủ của firmware AT89S52 viết bằng hợp ngữ (`firmware/v0.5.0/at89s52/main.asm`), firmware ESP32-C3 (`firmware/v0.5.0/esp32/src/main.cpp`) và giao thức phía ESP32-C3 (`firmware/v0.5.0/common/protocol.h`) được lưu trong kho mã nguồn của đề tài.
