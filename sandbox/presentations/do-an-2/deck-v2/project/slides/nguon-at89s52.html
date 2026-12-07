@@ -1,0 +1,30 @@
+<section id="nguon-at89s52" class="alt" data-transition="fade">
+<div class="head"><p class="num">04</p><h2 class="title">Khối nguồn và vi điều khiển AT89S52</h2></div>
+<div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px">
+<p class="pill">Adapter 12 V (J1 / J7)</p><p class="arrow">→</p>
+<p class="pill">SR360 chống ngược cực</p><p class="arrow">→</p>
+<p class="pill acc">+12V</p><p class="arrow">→</p>
+<p class="pill">LM7805</p><p class="arrow">→</p>
+<p class="pill acc">+5V</p><p class="arrow">→</p>
+<p class="pill">3V3 trên ESP32</p>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 520px;gap:36px;align-items:center">
+<table class="t">
+<tr class="h"><th style="width:24%">Chân</th><th style="width:36%">Chức năng</th><th>Nối tới</th></tr>
+<tr class="a"><td>P1.0</td><td>Điều khiển relay</td><td>LED PC817 (mức thấp = bật)</td></tr>
+<tr class="b"><td>P3.0 / P3.1</td><td>UART RXD / TXD</td><td>TXS0108E B2 / B1</td></tr>
+<tr class="a"><td>P3.2</td><td>Dữ liệu DHT11</td><td>R2 4,7 kΩ kéo lên</td></tr>
+<tr class="b"><td>P3.3</td><td>Nút đổi trang</td><td>SW1, R3 10 kΩ kéo lên</td></tr>
+<tr class="a"><td>P0.3 / P0.4</td><td>SDA / SCL I²C mềm</td><td>TXS B8 / B7, R8 / R9</td></tr>
+<tr class="b"><td>P1.5–P1.7</td><td>MOSI, MISO, SCK</td><td>J3 nạp ISP (Burn-E)</td></tr>
+<tr class="a"><td>XTAL1 / 2</td><td>11,0592 MHz</td><td>Y1, C9, C10 22 pF</td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card rise" style="--i:1"><p class="big">≈ 1,2 W</p><p class="txt">LM7805 ở ~180 mA; đỉnh ≈ 2,9 W khi Wi-Fi phát (~450 mA). Tab vít xuống đồng GND.</p></div>
+<div class="card warm rise" style="--i:2"><p class="big">≈ 100 ms</p><p class="txt">Reset R1·C2 (10 kΩ · 10 µF) khi bật nguồn; SW2 reset tay; EA nối +5V</p></div>
+<div class="card rise" style="--i:3"><h3>Relay lấy +12V trực tiếp</h3><p class="txt">Dòng cuộn không đi qua LM7805, không sụt áp đường 5 V</p></div>
+</div>
+</div>
+<div class="foot"><p>Giám sát nhiệt độ, độ ẩm IoT · Tuấn – Sinh</p><p>04 / 10</p></div>
+<aside>Nguồn 12 V vào qua jack DC hoặc cầu đấu, đi qua diode Schottky SR360 để chống cắm ngược cực, rồi LM7805 hạ xuống 5 V. Nguồn 3,3 V lấy từ ổn áp có sẵn trên bo ESP32-C3. Riêng relay lấy thẳng 12 V nên dòng cuộn không đi qua LM7805. Với tải khoảng 180 mA, LM7805 tỏa khoảng 1,2 W, lúc ESP32 phát Wi-Fi có thể lên gần 2,9 W, nên tab được vít xuống vùng đồng GND. Bảng bên trái là phân bổ chân AT89S52: P1.0 điều khiển relay, P3.0 và P3.1 là UART, P3.2 đọc DHT11, P3.3 nút đổi trang, P0.3 và P0.4 làm I²C bằng phần mềm, cổng ISP J3 để nạp bằng Burn-E. Thạch anh 11,0592 MHz chia chính xác ra baud 9600.</aside>
+</section>

@@ -383,3 +383,43 @@
 - Merge: fast-forward `main` lên `0ba068d` và push (không ghi log lúc đó). Personal-Skills: commit `7daf254` (ve-luu-do, rule tài liệu, bìa QNU, WiFi), push lên origin/main.
 - Người dùng duyệt báo cáo hiện tại. Tạo `versions/documents/bao-cao-do-an-2/v1.1.0/` gồm `bao-cao-do-an-2_v1.1.0.docx` và `.pdf` (48 trang) chép từ `drafts/`. MINOR so với v1.0.0: sửa/bổ sung một phần nội dung (kết quả mạch thật, chương 3 hợp ngữ, bỏ phụ lục và mục chi phí, bìa, bảng).
 - Chưa làm: chưa commit.
+
+## 2026-12-04 19:21 — ESP32 chuyển sang tài khoản ThingsBoard mới
+- Yêu cầu: dùng token thiết bị của tài khoản ThingsBoard khác, build lại và nạp.
+- Kiểm tra token bằng GET `/api/v1/<token>/attributes` trên thingsboard.cloud: HTTP 200. Thay `IOT_TOKEN` trong `firmware/v0.5.0/esp32/include/secrets.h` (gitignore; token không ghi vào log). Máy chủ và chứng chỉ CA giữ nguyên.
+- `pull-wifi-from-board.ps1 -Port COM16`, `make-wifi-secrets.ps1` (cảnh báo: lúc chạy không thấy mạng đã lưu nào gần PC). `pio run -e esp32c3 -t upload` COM16: SUCCESS, Flash 72,9 %.
+- Serial: kết nối Wi-Fi đã lưu trên board, nhận khung từ AT89S52, `Telemetry HTTP 200` khoảng mỗi 3–4 s (seq 21→30), UART errors=0.
+- Chưa kiểm tra: dashboard trên tài khoản mới (chưa import/chưa xem); bản AT89S52 đang chạy trên chip không đọc được từ ESP32.
+
+## 2026-12-04 19:23 — Thêm mạng Wi-Fi điểm phát điện thoại
+- Người dùng gửi mạng điểm phát điện thoại (SSID "Phạm's Galaxy S22"). `add-wifi.ps1` lưu vào `D:\Secrets\wifi-credentials.json` (mật khẩu không ghi ở đây); `make-wifi-secrets.ps1` sinh lại `wifi_secrets.h` cho `firmware/v0.5.0/esp32`; build + upload COM16: SUCCESS.
+- `pull-wifi-from-board.ps1`: board có 5 mạng, gồm mạng mới. Serial: kết nối FANSON T2, `Telemetry HTTP 200`.
+- Chưa kiểm tra: kết nối thật qua điểm phát (lúc nạp PC không thấy điểm phát này); tên SSID lưu đúng như người dùng gõ, dấu nháy phải khớp tên trên điện thoại.
+
+## 2026-12-07 — Review báo cáo v1.1.0, dàn ý slide v2
+- Yêu cầu: review file Word báo cáo và tạo slide.
+- Đọc toàn bộ `versions/documents/bao-cao-do-an-2/v1.1.0/bao-cao-do-an-2_v1.1.0.pdf` (48 trang), đối chiếu `firmware/v0.5.0/esp32/include/settings.h`, `src/main.cpp`, `at89s52/main.asm`. Danh sách lỗi báo cho người dùng trong phiên; chưa sửa báo cáo.
+- Viết dàn ý slide mới `sandbox/presentations/do-an-2/dan-y-v2.md` (10 slide, theo báo cáo v1.1.0). Chưa dựng deck, chờ người dùng duyệt dàn ý.
+
+## 2026-12-07 17:30 — Sửa báo cáo, giao v1.1.1
+- Yêu cầu: sửa các lỗi review (người dùng đồng ý).
+- Sửa nguồn `documents/bao-cao-do-an-2/*.md`: chân UART mục 1.6 (RX GPIO3, TX GPIO4); P đỉnh LM7805 2,9 W; chu kỳ khung M (thiết kế 2 s, đo ~3 s); bộ lọc số đo ở 3.4.2; 14 widget; mục 2.10 thụt đúng cấp; DRC thống nhất "0 lỗi, 0 cảnh báo"; ghi chú chân Burn-E/J3; Mở đầu (mục tiêu, bố cục); Chương 4 thêm Bảng 4.2 tình trạng kiểm thử (Đạt / Chưa thử / Gián tiếp), ghi mạch chạy nguồn USB, relay lắp SRD-05VDC; Kết luận nói rõ phần chưa thử.
+- Build `build_docx.py` + `update_fields.ps1`: 50 trang; đã xem trang 23, 44. Giao `versions/documents/bao-cao-do-an-2/v1.1.1/` (DOCX + PDF).
+- Chưa làm: chưa commit.
+
+## 2026-12-07 18:10 — Skill thuyet-trinh-pptx, slide Đồ án 2 v2.0.0 (nháp)
+- Yêu cầu: làm slide theo phong cách `D:\Downloads\Thuyettrinhchahung` (script, phong cách, lời nói, kịch bản) và tạo skill làm giống vậy.
+- Tạo `D:\Personal-Skills\thuyet-trinh-pptx\` (SKILL.md, `scripts/deck_kit.py`, `scripts/render.ps1`, `templates/` ba file .md); `setup.ps1` tạo junction cho Claude, Codex, Copilot; thêm dòng vào README của Personal-Skills.
+- Nháp trong `sandbox/presentations/do-an-2/`: `NOI_DUNG.md`, `KICH_BAN_THUYET_TRINH.md`, `LOI_NOI.md`, `scripts/build_deck.py`, `images/` (chép từ figures báo cáo), `do-an-2_draft.pptx` (10 slide), `preview/` (render PowerPoint, đã xem cả 10 slide).
+- Bỏ dở: deck claude.ai Slides (https://claude.ai/artifact/KwrAWQ16JBm3pGgGw74xN7, 7/10 slide) khi người dùng đổi hướng; `sandbox/presentations/do-an-2/deck-v2/`.
+- Chưa làm: chưa giao vào `versions/presentations/do-an-2/` (chờ duyệt); ảnh dashboard trên slide là ngày 02/12/2026 (tài khoản ThingsBoard cũ).
+
+## 2026-12-07 18:20 — Xóa deck claude.ai bỏ dở
+- Người dùng yêu cầu xóa. Đã xóa artifact claude.ai/artifact/KwrAWQ16JBm3pGgGw74xN7 (không khôi phục được). Bản nháp HTML ở `sandbox/presentations/do-an-2/deck-v2/` giữ nguyên.
+
+## 2026-12-07 18:45 — Thêm hiệu ứng cho slide Đồ án 2
+- Yêu cầu: thêm hiệu ứng cho slide.
+- `deck_kit.py`: thêm `Steps`/`animate` (hiệu ứng xuất hiện fade, tự chạy hoặc theo cú bấm), `cut_columns` cho chuỗi; bỏ `<p:bldLst/>` rỗng (PowerPoint báo file hỏng). `render.ps1` chỉ `Quit()` khi không còn file nào mở. SKILL.md cập nhật mục hiệu ứng.
+- `scripts/build_deck.py` chia bước cho 10 slide; xuất `sandbox/presentations/do-an-2/do-an-2_draft-hieu-ung.pptx` (file `do-an-2_draft.pptx` đang mở trong PowerPoint nên không ghi đè). Kiểm tra qua COM: 10 slide có fade, 1–28 hiệu ứng mỗi slide; render lại, hình cuối giống bản trước.
+- Sự cố: script kiểm tra COM gọi `Quit()` khi người dùng đang mở PowerPoint, đã đóng PowerPoint của người dùng (không ghi gì vào file).
+- Chưa xem: chưa trình chiếu thử để xem nhịp hiệu ứng.

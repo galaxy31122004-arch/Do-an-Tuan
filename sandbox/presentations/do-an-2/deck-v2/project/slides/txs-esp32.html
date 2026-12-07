@@ -1,0 +1,23 @@
+<section id="txs-esp32" data-transition="fade">
+<div class="head"><p class="num">05</p><h2 class="title">Chuyển mức TXS0108E, ESP32-C3, OLED và DHT11</h2></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 520px;gap:36px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px">
+<table class="t">
+<tr class="h"><th style="width:14%">Kênh</th><th style="width:32%">Phía A (3,3 V)</th><th style="width:22%">Phía B (5 V)</th><th>Tín hiệu</th></tr>
+<tr class="a"><td>A1/B1</td><td>ESP32 GPIO3 (RX)</td><td>P3.1 TXD</td><td>AT89S52 → ESP32</td></tr>
+<tr class="b"><td>A2/B2</td><td>ESP32 GPIO4 (TX)</td><td>P3.0 RXD</td><td>ESP32 → AT89S52</td></tr>
+<tr class="a"><td>A7/B7</td><td>OLED SCL</td><td>P0.4</td><td>Xung nhịp I²C</td></tr>
+<tr class="b"><td>A8/B8</td><td>OLED SDA</td><td>P0.3</td><td>Dữ liệu I²C</td></tr>
+<tr class="a"><td>OE</td><td>GPIO10, R4 100 kΩ xuống GND</td><td>—</td><td>Bật bộ chuyển mức</td></tr>
+</table>
+<p class="note">VCCA = 3V3 từ ESP32 · VCCB = +5V · kênh A3–A6 để trống · không cắm USB vào ESP32 khi đang cấp 12 V</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card rise" style="--i:1"><h3>OE bật sau 100 ms</h3><p class="txt">R4 giữ OE thấp lúc khởi động; ESP32 đưa OE lên khi nguồn hai phía đã ổn định</p></div>
+<div class="card rise" style="--i:2"><h3>Chọn kênh theo PCB</h3><p class="txt">B1, B2 nằm ngay trên P3.1, P3.0; I²C dời sang P0.3, P0.4 dưới B8, B7 — dây ngắn, không bắt chéo</p></div>
+<div class="card warm rise" style="--i:3"><h3>OLED 0x3C · DHT11</h3><p class="txt">OLED 3,3 V qua A7, A8; DHT11 R2 4,7 kΩ kéo lên, đặt xa LM7805 và ESP32</p></div>
+</div>
+</div>
+<div class="foot"><p>Giám sát nhiệt độ, độ ẩm IoT · Tuấn – Sinh</p><p>05 / 10</p></div>
+<aside>AT89S52 chạy mức 5 V còn ESP32-C3 và OLED chạy 3,3 V, nên nhóm dùng module TXS0108E chuyển mức hai chiều. Kênh 1 và 2 cho UART: P3.1 sang GPIO3 là chân nhận của ESP32, GPIO4 phát sang P3.0. Kênh 7 và 8 cho I²C của OLED. Chân OE nối GPIO10, có điện trở 100 kilô-ôm kéo xuống, nên lúc khởi động mọi kênh ở trạng thái trở kháng cao; sau 100 ms ESP32 mới bật OE. Các kênh được chọn theo vị trí linh kiện trên mạch in để đường dây ngắn và không bắt chéo; I²C được dời sang P0.3, P0.4 vì hai chân này nằm ngay dưới kênh B8, B7.</aside>
+</section>

@@ -1,0 +1,25 @@
+<section id="relay" class="alt" data-transition="fade">
+<div class="head"><p class="num">06</p><h2 class="title">Khối relay cách ly quang</h2></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 480px;gap:36px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px">
+<table class="t">
+<tr class="h"><th style="width:12%">Phía</th><th style="width:36%">Linh kiện</th><th>Vai trò</th></tr>
+<tr class="a"><td>5 V</td><td>R6 2,2 kΩ, PC817 (LED)</td><td>P1.0 kéo xuống → LED sáng</td></tr>
+<tr class="b"><td>12 V</td><td>PC817 (phototransistor)</td><td>Collector +12V, emitter → R5</td></tr>
+<tr class="a"><td>12 V</td><td>R5 4,7 kΩ · R7 10 kΩ</td><td>Dòng base Q1 · giữ Q1 tắt</td></tr>
+<tr class="b"><td>12 V</td><td>Q1 2SC1815-GR</td><td>Đóng cuộn relay</td></tr>
+<tr class="a"><td>12 V</td><td>K1 SRD-12VDC-SL-C</td><td>Cuộn giữa +12V và Q1</td></tr>
+<tr class="b"><td>12 V</td><td>D3 1N4007</td><td>Dập sức điện động tự cảm</td></tr>
+<tr class="a"><td>Tải</td><td>J6 (COM, NO)</td><td>Đóng cắt nguồn ngoài của tải</td></tr>
+</table>
+<p class="pill acc" style="white-space:normal">P1.0 thấp → relay bật · ≥ 32,0 °C bật, ≤ 30,0 °C tắt · reset hoặc lỗi cảm biến → tắt</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card rise" style="--i:1"><p class="big">≈ 1,7 mA</p><p class="txt">Dòng LED = (5 − 1,2) / 2,2 kΩ, trong khả năng kéo xuống của AT89S52</p></div>
+<div class="card rise" style="--i:2"><p class="big">≈ 30 mA</p><p class="txt">Cuộn relay 12 V; dòng base 1–2 mA đủ cho Q1 bão hòa</p></div>
+<div class="card warm rise" style="--i:3"><h3>Chung GND</h3><p class="txt">Tách nguồn cho cuộn relay, không cách ly hoàn toàn; chỉ đóng cắt tải điện áp thấp</p></div>
+</div>
+</div>
+<div class="foot"><p>Giám sát nhiệt độ, độ ẩm IoT · Tuấn – Sinh</p><p>06 / 10</p></div>
+<aside>Relay được điều khiển qua opto PC817. Khi P1.0 xuống mức thấp, LED trong PC817 sáng với dòng khoảng 1,7 mA, phototransistor dẫn và cấp dòng base khoảng 1 đến 2 mA cho transistor C1815, transistor bão hòa và cuộn relay 12 V có điện, khoảng 30 mA. Diode 1N4007 dập sức điện động khi transistor ngắt. Sau reset các cổng của AT89S52 ở mức cao nên relay không đóng nhầm khi vừa cấp nguồn; khi cảm biến lỗi relay cũng tắt. Lưu ý hai phía dùng chung GND, nên đây là tách nguồn cho cuộn relay chứ không phải cách ly hoàn toàn, và mạch chỉ dùng cho tải điện áp thấp.</aside>
+</section>

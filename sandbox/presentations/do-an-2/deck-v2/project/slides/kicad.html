@@ -1,0 +1,27 @@
+<section id="kicad" data-transition="fade">
+<div class="head"><p class="num">07</p><h2 class="title">Sơ đồ nguyên lý và mạch in</h2></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;flex-direction:row;gap:28px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFFFF;border-radius:12px;padding:8px"><img src="/_blob/90691de413c0506a9898eb0e65682f8a" alt="Sơ đồ nguyên lý toàn mạch trên KiCad, chia 9 khối" style="width:584px;height:412px;object-fit:contain"></div>
+<p class="cap">Sơ đồ nguyên lý: 9 khối, nối bằng nhãn net</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="background:#1E2B2F;border-radius:12px;padding:8px"><img src="/_blob/c6bbf04d7dc8d62ab7f95d142508e044" alt="Mạch in hai lớp dựng 3D từ KiCad" style="width:556px;height:412px;object-fit:contain"></div>
+<p class="cap">Mạch in dựng 3D</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<img src="/_blob/3d2ead64a82a4cf36f26c874bbdce5c0" alt="Mạch in thực tế nhận từ nhà in, chưa hàn linh kiện" style="width:428px;height:428px;object-fit:cover;border-radius:12px">
+<p class="cap">PCB thật, chưa hàn</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px">
+<div class="card rise" style="--i:1"><h3>ERC 0 lỗi</h3><p class="txt">KiCad 10, chân thừa đánh dấu không nối</p></div>
+<div class="card rise" style="--i:2"><h3>DRC 0 lỗi, 0 cảnh báo</h3><p class="txt">Khớp sơ đồ, không còn chân chưa nối</p></div>
+<div class="card warm rise" style="--i:3"><h3>92,5 × 84,7 mm</h3><p class="txt">2 lớp, không via, GND phủ hai mặt</p></div>
+<div class="card warm rise" style="--i:4"><h3>0,5 · 1,0 · 2,0 mm</h3><p class="txt">Dây tín hiệu · nguồn 5 V · 12 V và tải</p></div>
+</div>
+</div>
+<div class="foot"><p>Giám sát nhiệt độ, độ ẩm IoT · Tuấn – Sinh</p><p>07 / 10</p></div>
+<aside>Sơ đồ nguyên lý vẽ trên KiCad 10, chia chín khối có khung: nguồn, AT89S52, nạp ISP, nút, DHT11, TXS0108E, ESP32-C3, OLED và relay. Trong khối nối bằng dây, giữa các khối nối bằng nhãn net. Kiểm tra luật điện ERC không lỗi. Mạch in hai lớp 92,5 nhân 84,7 mm, không dùng via, GND phủ cả hai mặt; dây tín hiệu 0,5 mm, nguồn 5 V 1 mm, đường 12 V và tải 2 mm. Kiểm tra DRC không lỗi, không cảnh báo. Ảnh bên phải là mạch in thật nhận từ nhà in, trùng với bản thiết kế.</aside>
+</section>
