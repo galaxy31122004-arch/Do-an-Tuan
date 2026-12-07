@@ -428,3 +428,9 @@
 - Người dùng duyệt slide. Chép sang `versions/presentations/do-an-2/v2.0.0/`: `do-an-2_v2.0.0.pptx` (bản có hiệu ứng), `NOI_DUNG.md`, `KICH_BAN_THUYET_TRINH.md`, `LOI_NOI.md`, `scripts/` (build_deck.py + bản chép deck_kit.py), `images/`. MAJOR so với v1.1.0 vì làm lại cả bộ.
 - Commit `796a8a1` (báo cáo v1.1.1), `13ced81` (slide nháp) đã push lên `docs/lap-mach-that`; Personal-Skills `1a9a9c5` (skill thuyet-trinh-pptx) đã push lên main.
 - Chưa làm: ảnh dashboard tài khoản ThingsBoard mới (chờ người dùng đăng nhập).
+
+## 2026-12-07 — Dựng lại slide có hiệu ứng để kiểm tra
+- Yêu cầu: build bản có hiệu ứng để người dùng kiểm tra.
+- Thực hiện: chạy `sandbox/presentations/do-an-2/scripts/build_deck.py` ra `sandbox/presentations/do-an-2/do-an-2_check-hieu-ung.pptx`; kiểm tra bằng PowerPoint COM; mở file trong PowerPoint.
+- Kết quả: 10 slide, mỗi slide 1–28 hiệu ứng tự chạy nối tiếp (không cần bấm), chuyển slide fade.
+- Chưa kiểm: người dùng xem trình chiếu thực tế.
