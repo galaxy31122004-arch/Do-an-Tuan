@@ -1,6 +1,6 @@
 # Đồ án 2: Hệ thống giám sát nhiệt độ, độ ẩm dùng AT89S52, ESP32-C3 và IoT
 
-- Phiên bản: **v2.0.0** (nháp, chờ duyệt), ngày 2026-12-07
+- Phiên bản: **v2.0.0**, ngày 2026-12-07 (người dùng duyệt 2026-12-07)
 - Bản nguồn: dàn ý `dan-y-v2.md` (10 slide, người dùng duyệt 2026-12-07) và báo cáo `versions/documents/bao-cao-do-an-2/v1.1.1/`
 - Thay đổi so với v1.1.0: làm lại cả bộ theo skill `thuyet-trinh-pptx` (PPTX xanh dương, ít chữ, nhiều ảnh, kèm kịch bản chi tiết và lời nói). Thêm kết quả mạch thật; bỏ chi phí (báo cáo đã bỏ)
 - Mẫu: `deck_kit`, nền trắng xanh dương, Times New Roman. Ít chữ, nhiều ảnh

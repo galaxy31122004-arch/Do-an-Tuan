@@ -423,3 +423,8 @@
 - `scripts/build_deck.py` chia bước cho 10 slide; xuất `sandbox/presentations/do-an-2/do-an-2_draft-hieu-ung.pptx` (file `do-an-2_draft.pptx` đang mở trong PowerPoint nên không ghi đè). Kiểm tra qua COM: 10 slide có fade, 1–28 hiệu ứng mỗi slide; render lại, hình cuối giống bản trước.
 - Sự cố: script kiểm tra COM gọi `Quit()` khi người dùng đang mở PowerPoint, đã đóng PowerPoint của người dùng (không ghi gì vào file).
 - Chưa xem: chưa trình chiếu thử để xem nhịp hiệu ứng.
+
+## 2026-12-07 19:00 — Giao slide Đồ án 2 v2.0.0
+- Người dùng duyệt slide. Chép sang `versions/presentations/do-an-2/v2.0.0/`: `do-an-2_v2.0.0.pptx` (bản có hiệu ứng), `NOI_DUNG.md`, `KICH_BAN_THUYET_TRINH.md`, `LOI_NOI.md`, `scripts/` (build_deck.py + bản chép deck_kit.py), `images/`. MAJOR so với v1.1.0 vì làm lại cả bộ.
+- Commit `796a8a1` (báo cáo v1.1.1), `13ced81` (slide nháp) đã push lên `docs/lap-mach-that`; Personal-Skills `1a9a9c5` (skill thuyet-trinh-pptx) đã push lên main.
+- Chưa làm: ảnh dashboard tài khoản ThingsBoard mới (chờ người dùng đăng nhập).
