@@ -66,7 +66,7 @@ UART truyền dữ liệu nối tiếp không đồng bộ qua hai đường TX 
 - bit chẵn lẻ (tùy chọn),
 - một hoặc hai bit stop mức cao.
 
-Hai bên phải thống nhất tốc độ baud và định dạng khung. Đề tài dùng định dạng 9600 bit/s, 8 bit dữ liệu, không chẵn lẻ, 1 bit stop (9600 8N1). AT89S52 dùng chân P3.1 (TXD) và P3.0 (RXD); ESP32-C3 dùng UART1 với RX tại GPIO4 và TX tại GPIO3.
+Hai bên phải thống nhất tốc độ baud và định dạng khung. Đề tài dùng định dạng 9600 bit/s, 8 bit dữ liệu, không chẵn lẻ, 1 bit stop (9600 8N1). AT89S52 dùng chân P3.1 (TXD) và P3.0 (RXD); ESP32-C3 dùng UART1 với RX tại GPIO3 và TX tại GPIO4.
 
 ## 1.7. Chuyển mức logic với TXS0108E
 

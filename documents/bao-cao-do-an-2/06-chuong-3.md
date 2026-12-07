@@ -35,7 +35,7 @@ $<loại>,<trường 1>,<trường 2>,...*<CRC>\n
 
 | Khung | Chiều | Nội dung | Chu kỳ |
 |---|---|---|---|
-| `M` | AT89S52 → ESP32 | `M,<số thứ tự>,<epoch>,<nhiệt độ×10>,<độ ẩm×10>,<cờ>` | Khoảng 2 s |
+| `M` | AT89S52 → ESP32 | `M,<số thứ tự>,<epoch>,<nhiệt độ×10>,<độ ẩm×10>,<cờ>` | Thiết kế 2 s; đo thực tế khoảng 3 s |
 | `S` | ESP32 → AT89S52 | `S,<Wi-Fi>,<cloud>,<epoch lần gửi thành công cuối>` | 1 s |
 | `T` | ESP32 → AT89S52 | `T,<epoch UTC>`, gửi 0 khi chưa đồng bộ giờ | Khoảng 1 s |
 | `R` | ESP32 → AT89S52 | `R,<chế độ>`: 0 tự động, 1 tắt, 2 bật relay theo lệnh web | Khi đổi trên dashboard |
@@ -88,7 +88,7 @@ Nhiệt độ và độ ẩm truyền dạng số nguyên gấp 10 lần giá tr
 
 ### 3.3.3. Vòng lặp chính
 
-Chương trình chạy một vòng lặp vô hạn, mỗi vòng có trễ 10 ms. Biến `tick` đếm từ 0 đến 199, tức một chu kỳ khoảng 2 s. Mỗi vòng thực hiện:
+Chương trình chạy một vòng lặp vô hạn, mỗi vòng có trễ 10 ms. Biến `tick` đếm từ 0 đến 199, tức một chu kỳ thiết kế khoảng 2 s. Thời gian đọc DHT11, xử lý khung và vẽ OLED cộng thêm vào các vòng, nên trên mạch thật khung M đến ESP32-C3 khoảng 3 s một lần. Mỗi vòng thực hiện:
 
 1. Xử lý khung điều khiển đã nhận (S, T hoặc R) nếu có: cập nhật trạng thái Wi-Fi/cloud, đồng bộ đồng hồ hoặc đổi chế độ relay.
 2. Cập nhật đồng hồ phần mềm đã đồng bộ từ khung T.
@@ -164,6 +164,7 @@ Chương trình so sánh nhiệt độ ×10 (số 16 bit) với 320 và 301 bằ
 
 - Ghép các ký tự nhận được thành khung, kiểm tra CRC và phân tích khung M.
 - Khi khung M hợp lệ, ghi bản ghi vào hàng đợi một phần tử. Bản ghi mới ghi đè bản ghi cũ, nên hàng đợi luôn giữ số đo mới nhất.
+- Lọc số đo bất thường: nếu nhiệt độ lệch quá 5 °C hoặc độ ẩm lệch quá 15 %RH so với số đo được chấp nhận trước đó, bản ghi bị giữ lại; chỉ khi bản ghi kế tiếp gần nó (trong 2 °C và 5 %RH) thì giá trị mới mới được chấp nhận. Nhờ vậy một lần đọc sai đơn lẻ (ví dụ 0,9 °C giữa hai lần đo khoảng 30 °C) không được gửi lên. Bản ghi báo lỗi cảm biến không qua bộ lọc này.
 - Gắn dấu thời gian UTC tại thời điểm nhận khung nếu ESP32 đã đồng bộ NTP.
 - Mỗi giây gửi khung S chứa trạng thái Wi-Fi, trạng thái cloud và thời điểm gửi thành công gần nhất. Trạng thái cloud chỉ báo "OK" nếu lần gửi thành công gần nhất cách đó không quá 30 s.
 - Gửi khung T chứa giờ UTC hiện tại, xen giữa hai khung S.
@@ -193,7 +194,7 @@ Dữ liệu gửi bằng HTTPS POST tới địa chỉ `/api/v1/<token>/telemetr
 
 ## 3.5. Dashboard ThingsBoard
 
-Dashboard `environment-monitor.json` được sinh bằng script `dashboard/generate.py` từ các widget chuẩn của ThingsBoard và gồm 12 widget:
+Dashboard `environment-monitor.json` được sinh bằng script `dashboard/generate.py` từ các widget chuẩn của ThingsBoard và gồm 14 widget:
 
 - **Thẻ số đo:**
   - nhiệt độ, độ ẩm;
@@ -201,7 +202,7 @@ Dashboard `environment-monitor.json` được sinh bằng script `dashboard/gene
   - cảm biến hợp lệ, đồng bộ thời gian;
   - chế độ mô phỏng;
   - trạng thái relay (quạt).
-- **Biểu đồ lịch sử** nhiệt độ và độ ẩm: chọn được khoảng thời gian; vẽ dạng đường liền theo thời gian thực, mặc định 15 phút gần nhất.
+- **Hai biểu đồ lịch sử** (nhiệt độ, độ ẩm): chọn được khoảng thời gian; vẽ dạng đường liền theo thời gian thực, mặc định 15 phút gần nhất.
 - **Bảng lịch sử bản ghi:** xuất được tệp CSV.
 - **Biểu mẫu ngưỡng cảnh báo:** nhập bốn ngưỡng nhiệt độ thấp/cao và độ ẩm thấp/cao, lưu dưới dạng thuộc tính phía máy chủ (server attribute) của thiết bị.
 - **Bảng lịch sử cảnh báo.**

@@ -56,7 +56,7 @@ Dòng tiêu thụ trên đường 5 V ước tính khoảng 180 mA khi hoạt đ
 Công suất tỏa nhiệt trên LM7805:
 
 - P = (V_IN − V_OUT) × I ≈ (12 − 0,5 − 5) × 0,18 ≈ 1,2 W khi hoạt động bình thường.
-- P có thể lên gần 2,5 W ở dòng đỉnh.
+- P ≈ (12 − 0,5 − 5) × 0,45 ≈ 2,9 W ở dòng đỉnh (trong các xung phát Wi-Fi).
 
 Vì vậy LM7805 được đặt nằm ngang, vít tab xuống mạch in. Tab của LM7805 nối GND nên có thể bắt trực tiếp xuống vùng đồng GND, không cần đệm cách điện. Mạch in phủ đồng GND ở cả hai mặt; hai mặt nối với nhau qua các chân xuyên lỗ nối GND. Nếu khi thử nghiệm thấy LM7805 quá nóng, có thể gắn thêm tản nhôm hoặc dùng adapter 9 V.
 
@@ -210,8 +210,8 @@ Các khối trên được trình bày riêng ở Hình 2.2 đến Hình 2.9 tro
   - Khối relay và cầu đấu tải J6 gom về cạnh trái, cách xa vùng tín hiệu.
   - R8, R9 (điện trở kéo lên I²C) nằm ngang bên dưới module TXS0108E; phải hàn sát mặt bo trước khi cắm module.
   - Module OLED nằm trọn trong bo, ở góc trên bên phải.
-- **Lỗ bắt vít:** một lỗ M3 ở góc phải dưới và một lỗ M2.5 ở góc trái dưới. Hai góc trên không còn chỗ do jack nguồn và module OLED.
   - Các điện trở đều nằm sát mặt bo; R1 đặt dưới header ISP, R3 đặt dọc cạnh phải module TXS0108E, vắt qua đường +5V: chân +5V ở trên nối thẳng xuống đường nguồn, chân BTN_PAGE ở dưới đi tiếp cùng mặt.
+- **Lỗ bắt vít:** một lỗ M3 ở góc phải dưới và một lỗ M2.5 ở góc trái dưới. Hai góc trên không còn chỗ do jack nguồn và module OLED.
 - **Đi dây:** các đường chính được đi tay; phần còn lại đi bằng công cụ tự động Freerouting, sau đó kiểm tra và sửa bằng KiCad. Đường mạch chỉ đi thẳng hoặc chéo 45°; các góc cua 90° và mẩu dây thừa sát chân linh kiện đã được vát hoặc gộp lại.
 - **Kiểm tra luật thiết kế (DRC):** 0 lỗi, 0 cảnh báo, không còn chân chưa nối và mạch in khớp với sơ đồ nguyên lý.
 - **Đối chiếu footprint module:** theo thông số nhà bán công bố, ESP32-C3 SuperMini có hai hàng chân cách nhau 15,24 mm (0,6″), module TXS0108E có hai hàng cách nhau 12,7 mm (0,5″), bước chân 2,54 mm; footprint tự tạo dùng đúng các khoảng này.

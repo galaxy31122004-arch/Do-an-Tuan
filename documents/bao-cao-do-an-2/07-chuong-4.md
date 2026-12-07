@@ -18,7 +18,7 @@ Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai n
 
 - **AT89S52:**
   - Hợp dịch `main.asm` bằng MCU 8051 IDE hoặc trình hợp dịch sdas8051 để tạo tệp HEX.
-  - Nạp và kiểm tra lại (verify) bằng mạch nạp Burn-E qua cổng ISP J3 trên bo (Hình 4.1). Khi nạp chỉ cấp nguồn từ Burn-E, rút cáp USB của ESP32-C3 và không cấp 12 V.
+  - Nạp và kiểm tra lại (verify) bằng mạch nạp Burn-E qua cổng ISP J3 trên bo (Hình 4.1). Khi nạp chỉ cấp nguồn từ Burn-E, rút cáp USB của ESP32-C3 và không cấp 12 V. Nhãn in trên đầu nạp Burn-E theo tên chân của PIC (MCLR, VDD, GND, PGD, PGC, AUX); khi cắm vào J3, chân MCLR trùng chân 1 (RST) của J3.
 
 *Hình 4.1. Đầu nạp Burn-E (thứ tự chân MCLR, VDD, GND, PGD, PGC, AUX) dùng nạp AT89S52 qua cổng ISP J3.*
 - **ESP32-C3:**
@@ -53,17 +53,37 @@ Mạch thật đã được chế tạo, lắp ráp và chạy thử trong hai n
 
 ## 4.4. Kết quả
 
-Kết quả kiểm thử phần mềm (Chương 3, mục 3.6) đã đạt. Hình 4.2 là mạch sau khi lắp đủ linh kiện và module, cấp nguồn qua cổng USB của ESP32-C3.
+Kết quả kiểm thử phần mềm (Chương 3, mục 3.6) đã đạt. Hình 4.2 là mạch sau khi lắp đủ linh kiện và module. Trong các lần chạy thử, mạch được cấp nguồn qua cổng USB của ESP32-C3, chưa cấp 12 V. Relay đang lắp trên mạch là loại SRD-05VDC, khác thiết kế (SRD-12VDC), nên phải thay trước khi cấp 12 V. Vì vậy các hạng mục nguồn 12 V và relay đóng cắt tải chưa được thử.
 
 *Hình 4.2. Mạch thực tế sau khi lắp ráp.*
 
-Kết quả trên mạch thật theo Bảng 4.1:
+Bảng 4.2 tóm tắt tình trạng từng hạng mục của Bảng 4.1.
+
+**Bảng 4.2. Tình trạng kiểm thử trên mạch thật**
+
+| STT | Hạng mục | Kết quả | Ghi chú |
+|---|---|---|---|
+| 1–4 | Nguồn 12 V, chống ngược cực, nhiệt LM7805 | Chưa thử | Mạch chạy bằng nguồn USB |
+| 5 | Dao động, reset | Gián tiếp | Chương trình chạy; chưa đo XTAL |
+| 6 | OLED | Đạt | Hình 4.3 |
+| 7 | DHT11 so với nhiệt kế chuẩn | Chưa thử | |
+| 8 | Lỗi cảm biến | Đạt | OLED báo lỗi, relay tắt (Hình 4.4) |
+| 9 | Nút đổi trang | Đạt | Chuyển được hai trang |
+| 10 | UART | Đạt | 0 lỗi CRC; khung M khoảng 3–4 s |
+| 11 | NTP và giờ | Đạt | Giờ UTC+7 trên OLED |
+| 12 | Gửi cloud | Đạt | HTTP 200 (Hình 3.3) |
+| 13 | Mất mạng | Chưa thử | |
+| 14 | Relay theo nhiệt độ | Chưa thử | Chưa cấp 12 V, chưa thay relay |
+| 15 | Cảnh báo | Chưa thử | Chưa thử trên ThingsBoard Cloud |
+| 16 | Xuất CSV | Chưa thử | |
+
+Chi tiết các hạng mục đã đạt:
 
 - **OLED (mục 6), NTP và giờ (mục 11):** màn hình hiện trang 0 đúng bố cục, gồm nhiệt độ, độ ẩm, trạng thái relay và ngày giờ UTC+7 (Hình 4.3).
 - **Lỗi cảm biến (mục 8):** khi DHT11 chưa nối đúng, OLED báo `SENSOR ERROR` và `CHECK DHT11`, relay ở trạng thái tắt (Hình 4.4).
 - **UART (mục 10):** ESP32-C3 nhận khung M khoảng 3 giây một lần, bộ đếm lỗi CRC bằng 0 trong các lần theo dõi.
 - **Gửi cloud (mục 12):** mỗi khung mới được gửi lên ThingsBoard Cloud qua HTTPS, máy chủ trả về HTTP 200; dashboard hiển thị dữ liệu thật (Hình 3.3).
-- **Điều khiển relay từ web:** lệnh bật/tắt từ dashboard tới được ESP32-C3 và AT89S52; dữ liệu gửi lên phản ánh đúng chế độ điều khiển.
+- **Điều khiển relay từ web:** lệnh bật/tắt từ dashboard tới được ESP32-C3 và AT89S52; dữ liệu gửi lên phản ánh đúng chế độ điều khiển. Cuộn relay chưa được cấp điện nên chưa kiểm tra tiếp điểm đóng cắt tải.
 
 *Hình 4.3. OLED hiển thị nhiệt độ, độ ẩm, trạng thái relay và giờ sau khi đồng bộ NTP.*
 
@@ -87,3 +107,4 @@ Trong quá trình chạy thử đã phát hiện và sửa một số lỗi firm
 - Bản ghi trong thời gian mất mạng không được lưu bù.
 - LM7805 tỏa nhiệt đáng kể khi cấp nguồn 12 V.
 - Ngưỡng tự động của relay cố định trong firmware; dashboard chỉ bật/tắt relay trực tiếp, chưa đổi được ngưỡng.
+- Chưa thử trên mạch thật: nguồn 12 V, chống ngược cực, nhiệt LM7805, relay đóng cắt tải, mất mạng, luật cảnh báo và xuất CSV (Bảng 4.2).

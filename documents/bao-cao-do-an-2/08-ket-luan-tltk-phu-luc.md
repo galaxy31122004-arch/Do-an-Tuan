@@ -11,11 +11,11 @@
   - bộ chuyển mức TXS0108E nối với ESP32-C3;
   - khối relay điều khiển qua opto PC817.
 
-  Sơ đồ nguyên lý đã vẽ trên KiCad, kiểm tra luật điện (ERC) đạt 0 lỗi. Mạch in hai lớp 92,5 × 84,7 mm đã đi dây hoàn chỉnh, kiểm tra luật thiết kế (DRC) không còn lỗi điện.
+  Sơ đồ nguyên lý đã vẽ trên KiCad, kiểm tra luật điện (ERC) đạt 0 lỗi. Mạch in hai lớp 92,5 × 84,7 mm đã đi dây hoàn chỉnh, kiểm tra luật thiết kế (DRC) đạt 0 lỗi, 0 cảnh báo.
 - **Firmware AT89S52 (hợp ngữ 8051):** đọc DHT11, hiển thị hai trang trên OLED, điều khiển relay có trễ (bật ở 32 °C, tắt ở 30 °C) và truyền khung dữ liệu có CRC.
 - **Firmware ESP32-C3:** kết nối Wi-Fi, đồng bộ NTP, gửi dữ liệu lên ThingsBoard qua HTTPS và tự kết nối lại khi mất mạng.
 - **Dashboard ThingsBoard:** hiển thị số đo, biểu đồ lịch sử, xuất CSV, ngưỡng và lịch sử cảnh báo, trạng thái relay.
-- **Kiểm thử:** các kiểm thử tự động đã đạt. Mạch thật đã được chế tạo và chạy thử: hiển thị OLED, đồng bộ giờ, truyền UART không lỗi CRC, gửi dữ liệu lên ThingsBoard Cloud và điều khiển relay từ dashboard hoạt động đúng.
+- **Kiểm thử:** các kiểm thử tự động đã đạt. Mạch thật đã được chế tạo và chạy thử bằng nguồn USB: hiển thị OLED, đổi trang, đồng bộ giờ, truyền UART không lỗi CRC, gửi dữ liệu lên ThingsBoard Cloud và truyền lệnh relay từ dashboard xuống thiết bị hoạt động đúng. Nguồn 12 V và relay đóng cắt tải chưa được thử trên mạch thật.
 
 ## Hướng phát triển
 

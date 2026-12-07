@@ -16,7 +16,7 @@ Xuất phát từ nhu cầu trên, nhóm chọn đề tài **“Thiết kế h�
 - Xây dựng dashboard web hiển thị số đo mới nhất, biểu đồ lịch sử, lọc theo thời gian, xuất CSV và cảnh báo vượt ngưỡng.
 - Điều khiển relay qua opto cách ly PC817 theo nhiệt độ có trễ (bật khi ≥ 32,0 °C, tắt khi ≤ 30,0 °C).
 - Thiết kế sơ đồ nguyên lý và mạch in trên KiCad.
-- Xây dựng kế hoạch kiểm thử cho toàn bộ luồng đo, hiển thị, truyền dữ liệu và điều khiển.
+- Chế tạo mạch thật và kiểm thử luồng đo, hiển thị, truyền dữ liệu và điều khiển theo một kế hoạch kiểm thử.
 
 ## 3. Đối tượng và phạm vi nghiên cứu
 
@@ -37,6 +37,6 @@ Xuất phát từ nhu cầu trên, nhóm chọn đề tài **“Thiết kế h�
 Ngoài phần Mở đầu, Kết luận và Tài liệu tham khảo, báo cáo gồm bốn chương:
 
 - **Chương 1. Tổng quan và cơ sở lý thuyết:** giới thiệu hệ thống IoT giám sát môi trường và các linh kiện, giao thức sử dụng.
-- **Chương 2. Thiết kế phần cứng:** sơ đồ khối, thiết kế từng khối, sơ đồ nguyên lý, mạch in và bảng vật tư.
+- **Chương 2. Thiết kế phần cứng:** sơ đồ khối, thiết kế từng khối, sơ đồ nguyên lý và mạch in.
 - **Chương 3. Thiết kế phần mềm:** firmware AT89S52, firmware ESP32-C3, giao thức truyền và dashboard.
-- **Chương 4. Thi công, kiểm thử và đánh giá:** quy trình chế tạo, nạp chương trình và kế hoạch kiểm thử.
+- **Chương 4. Thi công, kiểm thử và đánh giá:** quy trình chế tạo, nạp chương trình, kế hoạch kiểm thử, kết quả trên mạch thật và đánh giá.
